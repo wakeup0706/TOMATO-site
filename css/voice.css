@@ -1,0 +1,46 @@
+@charset 'UTF-8';
+
+.voice03 .inner {
+	border: 2px solid #E53F1E;
+	border-radius: 30px;
+	background: #FFF6F5;
+	padding: 30px 28px 30px;
+}
+.voice03 .inner + .inner {
+	margin-top: 70px;
+}
+
+.voice03 .image {
+	width: 28%;
+}
+.voice03 .imgleft .image {
+	margin-right: 30px;
+}
+.voice03 .imgright .image {
+	margin-left: 30px;
+}
+.voice03 .image img {
+	max-width: 300px;
+	max-height: 300px;
+}
+
+.voice03 .title {
+	background: url(../image/voice_icon.jpg) left 5px no-repeat;
+	margin-bottom: 36px;
+	padding: 0 0 2px 60px;
+	font-size: 2.6rem;
+	font-weight: normal;
+	line-height: 1.4;
+}
+.voice03 .profile {
+	margin-bottom: 16px;
+	color: #457F61;
+	font-family: "游ゴシック", "Yu Gothic", YuGothic,
+		"ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+		"メイリオ", Meiryo, sans-serif;
+	line-height: 1.4;
+}
+
+.voice03 .page {
+	margin-top: 45px;
+}

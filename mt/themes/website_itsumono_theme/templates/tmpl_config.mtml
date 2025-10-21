@@ -1,0 +1,133 @@
+<MTIgnore><!--
+【setvars内の説明】
+sslurl:https://s4.star-cloud.com/ドメイン名
+mail:メールアドレス（メールフォーム・カートの受信アドレス）
+corpname：会社名
+tel：電話番号
+fax：FAX
+mobile：携帯電話番号
+zipcode：郵便番号
+address：住所
+bhours：営業時間
+holiday：定休日
+--></MTIgnore>
+
+<MTSetVars>
+	siteurl=<MTBlogParentWebsite><$MTWebsiteURL$></MTBlogParentWebsite>index.php
+	mail=お客様のメールアドレス　※未確定時は自分のメールアドレス入れておいてください
+	corpname=会社名（メールフォーム・カートシステム用）
+	zipcode=郵便番号
+	address=住所1
+	address02=住所2
+	address03=住所3
+	tel=電話番号
+	fax=FAX番号
+	mobile=携帯電話番号
+	bhours=営業時間
+	holiday=定休日
+<MTIgnore><!-- 使用しない変数は削除（もしくはIgnore）してください -->
+	sslurl=共有SSL用。使用するときはslinkの処理忘れないように。
+	mail2=
+	mail3=
+	mail4=
+	mail5=
+</MTIgnore>
+</MTSetVars>
+
+<MTIgnore><!-- プライバシーポリシー --></MTIgnore>
+<MTSetVarTemplate name="privacy">
+	<p class="text">お客様個人に関する情報（以下「個人情報」といいます。）を適切に保護することを社会的責務と考え、下記の方針に基づき、その保護を徹底してまいります。</p>
+	<ul class="policy">
+		<li>お客様の個人情報を取得させていただく場合は、利用目的をできる限り特定するとともに、適法かつ公正な手段で必要な範囲の個人情報を取得させていただきます。</li>
+		<li>
+			お客様からお預かりした個人情報の利用目的は以下のとおりです。
+			<ul class="list">
+				<!-- お見積り用 -->
+				<li>お見積りに関する内容の確認</li>
+				<li>お見積りに必要な情報を収集するためのご連絡</li>
+				<!-- 予約用 -->
+				<li>ご予約の日時やご予約内容等の確認</li>
+				<li>新着情報等の発信や当社の広告・宣伝等</li>
+				<!-- 通販用 -->
+				<li>商品やサービス内容の確認</li>
+				<li>商品等の発送</li>
+				<li>新着情報や新商品等の広告・宣伝等</li>
+				<!-- 求人用 -->
+				<li>
+					採用活動<br>
+					― 採用応募者への情報提供、連絡、通知<br>
+					― 採用選考手続
+				</li>
+				<li>入社後の雇用管理</li>
+				<!-- 共通 -->
+				<li>お問い合わせへの返事、ご連絡等</li>
+			</ul>
+		</li>
+		<li>お客様より取得させていただいた個人情報は適切に管理し、法律に基づき必要と判断される場合を除き、お客様の同意を得た第三者以外への提供、開示等一切いたしません。</li>
+		<li>お客様よりお預かりした個人情報の安全管理は合理的、組織的、物理的、技術的施策を講じるとともに、関連法令に準じた適切な取り扱いを行うことで個人情報への不正な侵入、紛失、改ざん、漏えい等の危険防止に努めます。</li>
+		<li>個人情報について、開示・訂正・利用停止・削除などの要求がある場合には、本人からの要求であることが確認できた場合に限り、法令に従って対応します。</li>
+	</ul>
+</MTSetVarTemplate>
+
+<MTIgnore><!-- カレント表示 --></MTIgnore>
+<MTSetVarTemplate name="onoff"><MTIf name="group"><$MTSetVar name="current_code" value="$group"$><MTElse><$MTSetVar name="current_code" value="$pagecode"$></MTIf><MTIf name="current_code" eq="$par">on<MTElse>off</MTIf></MTSetVarTemplate>
+
+<MTIgnore><!-- ページ別CSS --></MTIgnore>
+<MTSetVarTemplate name="cssname"><MTIf name="csscode"><$MTVar name="csscode"$><MTElse><$MTVar name="pagecode"$></MTIf></MTSetVarTemplate>
+
+<MTIgnore><!-- ページ別メイン画像 --></MTIgnore>
+<MTSetVarTemplate name="mainimage"><img src="/image/h2_<MTIf name="imgcode"><$MTVar name="imgcode"$><MTElse><$MTVar name="pagecode"$></MTIf>.jpg" alt="<MTIf name="imgtitle"><$MTVar name="imgtitle"$><MTElse><$MTVar name="pagetitle"$></MTIf>"></MTSetVarTemplate>
+
+<MTIgnore><!-- ページ送り --></MTIgnore>
+<MTSetVarBlock name="prev_btn"><img src="/image/prev_off.png" alt="前へ"></MTSetVarBlock>
+<MTSetVarBlock name="next_btn"><img src="/image/next_off.png" alt="次へ"></MTSetVarBlock>
+<MTSetVarTemplate name="pagebute">
+<MTIf tag="EntriesCount" gt="$page">
+	<ul class="page">
+		<MTIfPageBefore><$MTPageBefore delim="$prev_btn"$></MTIfPageBefore>
+		<$MTPageLists delim="" link_start="<li>" link_close="</li>" show_always="0"$>
+		<MTIfPageAfter><$MTPageAfter delim="$next_btn"$></MTIfPageAfter>
+	</ul>
+</MTIf>
+</MTSetVarTemplate>
+
+<MTIgnore><!-- 署名欄 --></MTIgnore>
+<MTSetVarTemplate name="sign_field">
+【<$MTVar name="corpname"$>】<br>
+----------------------------------------------------------------<br>
+〒<$MTVar name="zipcode"$><br>
+<$MTVar name="address"$> <$MTVar name="address02"$><br><MTIf name="address03">
+<$MTVar name="address03"$><br></MTIf>
+Email：<$MTVar name="mail"$><br><MTIf name="tel">
+TEL：<$MTVar name="tel"$><br></MTIf><MTIf name="mobile">
+MOBILE：<$MTVar name="mobile"$><br></MTIf><MTIf name="fax">
+FAX：<$MTVar name="fax"$><br></MTIf>
+URL：<$MTVar name="siteurl"$>
+</MTSetVarTemplate>
+
+<MTIgnore><!-- assetid設定 --></MTIgnore>
+<MTSetVarTemplate name="setAssetId">
+<MTRemoveBlank>
+	<MTIgnore>assetid初期化</MTIgnore>
+	<MTLoop name="array">
+		<$MTVar name="__counter__" setvar="tmpcnt"$>
+		<MTSetVarBlock name="idtmp">assetid<MTVar name="tmpcnt"></MTSetVarBlock>
+		<$MTSetVar name="$idtmp" value=""$>
+	</MTLoop>
+	<$MTSetVar name="tagvalue" value=""$>
+	<$MTSetVar name="array" value=""$>
+	<MTEntryTags glue=""><$MTTagLabel setvar="tagvalue"$></MTEntryTags>
+	<$MTVar name="tagvalue" split="##" setvar="array"$>
+	<MTLoop name="array">
+		<$MTVar name="__value__" setvar="valuepar"$>
+		<$MTVar name="__counter__" setvar="tmpcnt"$>
+		<MTSetVarBlock name="idtmp">assetid<MTVar name="tmpcnt"></MTSetVarBlock>
+		<$MTSetVar name="$idtmp" value="$valuepar"$>
+	</MTLoop>
+
+	<MTIgnore>画像を選択後、画像を消したとき？（未検証）時に、empty-asset-listが入ってしまう件の対策</MTIgnore>
+	<MTIf name="assetid1" eq="empty-asset-list">
+		<$MTSetVar name="assetid1" value=""$>
+	</MTIf>
+</MTRemoveBlank>
+</MTSetVarTemplate>

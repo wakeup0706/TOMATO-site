@@ -1,0 +1,166 @@
+<MTSetVars>
+	title=屋号名
+	description=ディスクリプション
+	bread=
+	seotext=seoテキスト
+	headertext=headerのSEOテキスト
+	sidetext=sideのSEOテキスト
+	footertext=footerのSEOテキスト
+</MTSetVars>
+
+<MTIf name="pagetitle" eq="新着情報一覧">
+<MTSetvars>
+	title=お知らせ<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=お知らせ<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+	panz=お知らせ
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="新着情報詳細">
+<MTSetvars>
+	title=<$MTEntryTitle encode_html="1"$>｜<$MTVar name="title"$>
+	description=<$MTEntryBody remove_html="1" regex_replace="/(\s)|(&.+?;)/g","" trim_to="120+..."$>
+	seo=<$MTEntryTitle encode_html="1"$><span>｜<$MTVar name="seotext"$></span>
+<MTIf tag="EntriesCount" le="3">
+	panz=<$MTEntryTitle encode_html="1"$>
+<MTElse>
+	panz=<a href="/news/">お知らせ</a>
+	panz02=<$MTEntryTitle encode_html="1"$>
+</MTIf>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="固定ページ">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="ギャラリー">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="ギャラリー詳細">
+<MTSetvars>
+	title=<$MTEntryTitle encode_html="1"$>｜<$MTVar name="title"$>
+	description=<$MTTextarea01 remove_html="1" strip_linefeeds="1" trim_to="120+…"$>
+	seo=<$MTEntryTitle encode_html="1"$><span>｜<$MTVar name="seotext"$></span>
+	panz=<a href="/gallery.php">ギャラリー</a>
+	panz02=<$MTEntryTitle encode_html="1"$>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="施工例">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="施工例詳細">
+<MTSetvars>
+	title=<$MTEntryTitle encode_html="1"$>｜<$MTVar name="title"$>
+	description=<$MTTextarea01 remove_html="1" strip_linefeeds="1" trim_to="120+…"$>
+	seo=<$MTEntryTitle encode_html="1"$><span>｜<$MTVar name="seotext"$></span>
+	panz=<a href="/works.php">施工例</a>
+	panz02=<$MTEntryTitle encode_html="1"$>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="お客様の声">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="よくある質問">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="商品一覧">
+<MTSetvars>
+	title=オンラインショップ<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=オンラインショップ<MTIfPageFirst><$MTPageCount$></MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="カテゴリ別商品一覧">
+<MTSetvars>
+	title=オンラインショップ：<$MTCategoryLabel$><MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=オンラインショップ：<$MTCategoryLabel$><MTIfPageFirst><$MTPageCount$></MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+	panz=オンラインショップ：<MTParentCategories exclude_current="1"><a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a></li><li></MTParentCategories><$MTCategoryLabel$>
+</MTSetVars>
+<MTIf tag="CategoryLabel" eq="カテゴリ01">
+<MTSetVars>
+	description=
+</MTSetVars>
+<MTElseIf tag="CategoryLabel" eq="カテゴリ02">
+<MTSetVars>
+	description=
+</MTSetVars>
+</MTIf>
+
+<MTElseIf name="pagetitle" eq="商品詳細">
+<MTSetvars>
+	title=オンラインショップ：<$MTCategoryLabel$>：<$MTEntryTitle encode_html="1"$>｜<$MTVar name="title"$>
+	description=<$MTTextarea01 remove_html="1" strip_linefeeds="1" trim_to="120+…"$>
+	seo=オンラインショップ：<$MTCategoryLabel$>：<$MTEntryTitle encode_html="1"$><span>｜<$MTVar name="seotext"$></span>
+	panz=オンラインショップ：<MTParentCategories><a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a></li><li></MTParentCategories><$MTEntryTitle encode_html="1"$>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="ブログ一覧">
+<MTSetvars>
+	title=ブログ<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=ブログ<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+	panz=ブログ
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="月別ブログ一覧">
+<MTSetvars>
+	title=ブログ：<$MTArchiveDate format="%Y年%m月"$>の記事<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst>｜<$MTVar name="title"$>
+	description=
+	seo=ブログ：<$MTArchiveDate format="%Y年%m月"$>の記事<MTIfPageFirst> [<$MTPageCount$>]</MTIfPageFirst><span>｜<$MTVar name="seotext"$></span>
+	panz=<a href="/blog.php">ブログ</a>
+	panz02=<$MTArchiveTitle$>の記事
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="ブログ詳細">
+<MTSetvars>
+	title=<$MTEntryTitle encode_html="1"$>｜<$MTVar name="title"$>
+	description=<$MTEntryBody remove_html="1" regex_replace="/(\s)|(&.+?;)/g","" trim_to="120+..."$>
+	seo=<$MTEntryTitle encode_html="1"$><span>｜<$MTVar name="seotext"$></span>
+	panz=<a href="/blog.php">ブログ</a>
+	panz02=<$MTEntryTitle encode_html="1"$>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="会社概要">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="お問い合わせ">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><span>｜<$MTVar name="seotext"$></span>
+</MTSetVars>
+
+<MTElseIf name="pagetitle" eq="送信完了">
+<MTSetvars>
+	title=<$MTVar name="pagetitle"$>｜<$MTVar name="title"$>
+	description=
+	seo=<$MTVar name="pagetitle"$><span>｜<$MTVar name="seotext"$></span>
+	panz=<a href="/contact.php">お問い合わせ</a>
+	panz02=送信完了
+</MTSetVars>
+
+</MTIf>

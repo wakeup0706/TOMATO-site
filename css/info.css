@@ -1,0 +1,8 @@
+@charset 'UTF-8';
+
+.info-guide__inner {
+	margin-bottom: 50px;
+}
+.info-guide__inner td p + p {
+	margin-top: 1.6em;
+}

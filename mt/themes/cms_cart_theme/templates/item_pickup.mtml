@@ -1,0 +1,19 @@
+		<section class="section">
+			<h3 class="heading">おすすめ商品</h3>
+<MTRemoveBlank>
+<$MTInclude module="config" parent="1"$>
+<MTSortEntries id="1"><$MTEntriesCount setvar="entcount"$></MTSortEntries>
+<MTIf name="entcount">
+			<div class="pickup slick">
+<MTSortEntries id="1">
+<MTIf name="__counter__" le="10">
+<$MTInclude module="item_common"$>
+</MTIf>
+</MTSortEntries>
+			</div>
+			<p class="button"><a href="/item.php"><img src="/image/btn_more_off.jpg" alt="もっと見る"></a></p>
+<MTElse>
+			<p class="nopost">只今準備中です。</p>
+</MTIf>
+</MTRemoveBlank>
+		</section>

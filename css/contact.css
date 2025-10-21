@@ -1,0 +1,270 @@
+@charset 'UTF-8';
+
+.post-hidden {
+	display: none;
+}
+
+.rightbar-item01 {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.contact-text{
+	line-height: 1.875;
+}
+.contact-text__tel {
+	font-weight: bold;
+	color: #457f61;
+}
+.contact-text__red {
+	color: #e53f1e;
+	font-weight: normal;
+	font-size: 1.2rem;
+}
+.contact-text__red span {
+	display: inline-block;
+	color: #E53F1E;
+	font-size: 1rem;
+	font-weight: bold;
+	vertical-align: super;
+}
+
+/* #malform
+------------------------------*/
+#mailform {
+	margin-top: 53px;
+	color: #606060;
+}
+#mailform .row01 {
+	display: none;
+}
+
+#mailform th .req {
+	display: inline-block;
+	margin-left: 3px;
+	color: #E53F1E;
+	font-size: 1rem;
+	font-weight: bold;
+	vertical-align: text-top;
+}
+#mailform th img {
+	vertical-align: -2px;
+}
+#mailform table th .att{
+	font-size: 1.2rem;
+	line-height: 2.2;
+	font-weight: normal;
+	color: #e53f1e;
+	display: block;
+}
+#mailform table th,
+#mailform table td{
+	vertical-align: top;
+	background: url("../image/icon_bottom02.jpg") repeat-x left bottom;
+}
+#mailform table tr th{
+	width: 370px;
+	/* padding: 12px 20px 14px 70px; */
+}
+#mailform table td{
+	padding: 15px 70px 20px 20px;
+	font-size: 1.4rem;
+}
+#mailform table tr:first-child td{
+	/* padding: 11px 70px 11px 20px; */
+}
+#mailform table tr:first-child th{
+	/* padding: 11px 20px 11px 70px; */
+}
+
+#mailform table tr:last-child td,
+#mailform table tr:nth-last-child(2) td{
+	padding: 20px 70px 15px 20px;
+}
+#mailform td .example01 {
+	display: inline-block;
+	margin-left: 30px;
+	line-height: 1.4;
+	font-size: 1.5rem;
+}
+#mailform td .example01 a{
+	color: #e53f1e;
+	text-decoration: underline;
+	font-weight: normal;
+}
+#mailform td .example01 a:hover{
+	text-decoration: none;
+}
+#mailform td .example02{
+	display: block;
+	margin-bottom: 10px;
+	/* line-height: 1.4; */
+	font-size: 1.2rem;
+}
+#mailform td .example03 {
+	font-size: 1.4rem;
+	/* display: inline-block; */
+	margin-right: 20px;
+}
+#mailform td .menulink {
+	margin-top: 10px;
+	line-height: 1.4;
+}
+#mailform td .menulink a {
+	text-decoration: underline;
+	font-weight: normal;
+}
+#mailform td .menulink a:hover {
+	text-decoration: none;
+}
+#mailform input[type='text'] {
+	width: 100%;
+	height: 36px;
+	background: #d6eade;
+	padding: 5px;
+}
+#mailform input.short {
+	width: 300px;
+	max-width: 100%;
+}
+#mailform input.postage {
+	width: 200px;
+	max-width: 100%;
+	margin: 5px 0 0 5px;
+}
+#mailform input.middle {
+	width: 400px;
+	max-width: 100%;
+}
+.column {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+.custom-control {
+	margin-right: 18px;
+}
+.custom-control__radio {
+	display: none;
+}
+.custom-control__radio~.custom-control__label {
+	position: relative;
+	cursor: pointer;
+	padding-left: 17px;
+	cursor: pointer;
+	font-size: 1.4rem;
+}
+.custom-control__radio~.custom-control__label::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 14px;
+	height: 14px;
+	background: #FFF;
+	border: 1px solid #999;
+	border-radius: 50%;
+	margin-top: -8px;
+}
+.custom-control__radio~.custom-control__label::after {
+	content: '';
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 3px;
+	width: 8px;
+	height: 8px;
+	background: #999;
+	border-radius: 50%;
+	margin-top: -5px;
+}
+.custom-control__radio:checked~.custom-control__label::after {
+	display: block;
+}
+#mailform table .select{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+}
+#mailform table .example01 + .select {
+	margin-top: 10px;
+}
+#mailform table .select + input[type='text'] {
+	margin-top: 20px;
+}
+#mailform table .select:last-child{
+	margin-bottom: 0;
+}
+#mailform table td select {
+	border: 0px solid #CCCCCC;
+	width: 130px;
+	height: 38px;
+	color: #606060;
+	padding: 5px;
+	font-size: 1.4rem;
+	background: #d6eade url("../image/icon_select.jpg") right center no-repeat;
+}
+select {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	text-indent: 1px;
+	text-overflow: '';
+}
+#mailform textarea {
+	width: 100%;
+	min-height: 150px;
+	background: #d6eade;
+	padding: 5px;
+	font-family: inherit;
+	font-size: inherit;
+}
+#mailform p.submit {
+	margin-top: 50px;
+	text-align: center;
+}
+#mailform p.submit button {
+	background: none;
+	border: none;
+	outline: none;
+}
+
+.privacy {
+	margin-bottom: 70px;
+	font-size: 1.4rem;
+	line-height: 1.5;
+
+	color: #9b9b9b;
+}
+.privacy .box {
+	margin-bottom: 50px;
+}
+.privacy .box:last-child {
+	margin-bottom: 0;
+}
+.privacy .text {
+	margin-bottom: 13px;
+}
+.privacy .policy > li {
+	padding-left: 5px;
+	margin: 0 0 13px 17px;
+	list-style: decimal outside;
+}
+.privacy .policy > li:last-child {
+	margin-bottom: 0;
+}
+.privacy .policy .list li {
+	position: relative;
+	padding-left: 15px;
+}
+.privacy .policy .list li::before {
+	content: '・';
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.thanks-text {
+	text-align: center;
+}

@@ -1,0 +1,192 @@
+id: SkeletonCartConnector
+key: SkeletonCartConnector
+name: Skeleton Cart Connector for MT
+author_name: SKELETON CART - Powered by Juxtaposition.
+author_link: http://skeleton.juxtaposition.jp/
+description: <__trans phrase="Skeleton Cart Description">
+version: 1.31
+schema_version: 0.06
+
+l10n_class: SkeletonCart::L10N
+
+object_types:
+    entry:
+        item_id:
+            type: string
+            size: 255
+        item_name:
+            type: string
+            size: 255
+        item_price:
+            type: string
+            size: 255
+        item_stock:
+            type: integer
+        item_stock_message:
+            type: string
+            size: 255
+        item_stock_quantity:
+            type: integer
+        item_group_id:
+            type: integer
+        item_option_field_1:
+            type: text
+        item_option_field_2:
+            type: text
+        item_option_field_3:
+            type: text
+        item_option_field_4:
+            type: text
+        item_option_field_5:
+            type: text
+        item_weight:
+            type: string
+            size: 255
+
+template_snippets:
+    skeleton_cart_item_id:
+        label: SkeletonCart ItemID
+        content: <$mt:ItemID$>
+    skeleton_cart_item_name:
+        label: SkeletonCart ItemName
+        content: <$mt:ItemNAME$>
+    skeleton_cart_item_price:
+        label: SkeletonCart ItemPrice
+        content: <$mt:ItemPRICE$>
+    skeleton_cart_item_stock_message:
+        label: SkeletonCart ItemStockMessage
+        content: <$mt:ItemStockMessage$>
+    skeleton_cart_item_stock_quantity:
+        label: SkeletonCart ItemStockQuantity
+        content: <$mt:ItemStockQuantity$>
+    skeleton_cart_item_group_id:
+        label: SkeletonCart ItemGroupID
+        content: <$mt:ItemGroupID$>
+
+blog_config_template: config.tmpl
+settings:
+    enabled:
+        Default: 0
+    stock_enabled:
+        Default: 0
+    install_dir:
+        type: string
+        size: 255
+        Default: http://
+    use_entry_id:
+        Default: 0
+    use_item_option_field_1:
+        Default: 0
+    use_item_option_field_2:
+        Default: 0
+    use_item_option_field_3:
+        Default: 0
+    use_item_option_field_4:
+        Default: 0
+    use_item_option_field_5:
+        Default: 0
+    item_option_label_1:
+        type: string
+        size: 255
+        Default: Option Label 1
+    item_option_label_2:
+        type: string
+        size: 255
+        Default: Option Label 2
+    item_option_label_3:
+        type: string
+        size: 255
+        Default: Option Label 3
+    item_option_label_4:
+        type: string
+        size: 255
+        Default: Option Label 4
+    item_option_label_5:
+        type: string
+        size: 255
+        Default: Option Label 5
+    item_option_number_1:
+        type: string
+        size: 255
+        Default: 1
+    item_option_number_2:
+        type: string
+        size: 255
+        Default: 2
+    item_option_number_3:
+        type: string
+        size: 255
+        Default: 3
+    item_option_number_4:
+        type: string
+        size: 255
+        Default: 4
+    item_option_number_5:
+        type: string
+        size: 255
+        Default: 5
+    group_label_1:
+        type: string
+        size: 255
+        Default: Group 1
+    group_label_2:
+        type: string
+        size: 255
+        Default: Group 2
+    group_label_3:
+        type: string
+        size: 255
+        Default: Group 3
+    group_label_4:
+        type: string
+        size: 255
+        Default: Group 4
+    group_label_5:
+        type: string
+        size: 255
+        Default: Group 5
+    use_item_weight:
+        Default: 0
+    use_dynamic_block:
+        Default: 0
+
+tags:
+    function:
+        ItemId: $SkeletonCart::SkeletonCart::App::_hdlr_id
+        ItemName: $SkeletonCart::SkeletonCart::App::_hdlr_name
+        ItemPrice: $SkeletonCart::SkeletonCart::App::_hdlr_price
+        ItemStock: $SkeletonCart::SkeletonCart::App::_hdlr_stock
+        ItemStockMessage: $SkeletonCart::SkeletonCart::App::_hdlr_stock_message
+        ItemStockQuantity: $SkeletonCart::SkeletonCart::App::_hdlr_stock_quantity
+        ItemGroupId: $SkeletonCart::SkeletonCart::App::_hdlr_group_id
+        ItemOptionField1: $SkeletonCart::SkeletonCart::App::_hdlr_option_field_1
+        ItemOptionField2: $SkeletonCart::SkeletonCart::App::_hdlr_option_field_2
+        ItemOptionField3: $SkeletonCart::SkeletonCart::App::_hdlr_option_field_3
+        ItemOptionField4: $SkeletonCart::SkeletonCart::App::_hdlr_option_field_4
+        ItemOptionField5: $SkeletonCart::SkeletonCart::App::_hdlr_option_field_5
+        ItemOptionLabel1: $SkeletonCart::SkeletonCart::App::_hdlr_option_label_1
+        ItemOptionLabel2: $SkeletonCart::SkeletonCart::App::_hdlr_option_label_2
+        ItemOptionLabel3: $SkeletonCart::SkeletonCart::App::_hdlr_option_label_3
+        ItemOptionLabel4: $SkeletonCart::SkeletonCart::App::_hdlr_option_label_4
+        ItemOptionLabel5: $SkeletonCart::SkeletonCart::App::_hdlr_option_label_5
+        ScDir: $SkeletonCart::SkeletonCart::App::_hdlr_scdir
+        ItemWeight: $SkeletonCart::SkeletonCart::App::_hdlr_weight
+        ItemRealStockQuantity: $SkeletonCart::SkeletonCart::App::_hdlr_item_real_stock_quantity
+    block:
+        ScIfUseDynamicBlock?: $SkeletonCart::SkeletonCart::App::_hdlr_if_use_dynamick_block
+        ScDynamicBlock: $SkeletonCart::SkeletonCart::App::_hdlr_dynamic_block
+        IfItemRealStockQuantity: $SkeletonCart::SkeletonCart::App::_hdlr_if_item_real_stock_quantity
+
+applications:
+    cms:
+        callbacks:
+            template_param.edit_entry: $SkeletonCart::SkeletonCart::App::param_edit_entry
+            cms_pre_save.entry: $SkeletonCart::SkeletonCart::App::pre_save_entry
+            template_source.entry_table: $SkeletonCart::SkeletonCart::App::source_entry_table
+            template_source.list_entry: $SkeletonCart::SkeletonCart::App::source_list_entry
+            template_source.edit_entry_batch: $SkeletonCart::SkeletonCart::App::source_edit_entry_batch
+
+callbacks:
+    init_request: $SkeletonCart::SkeletonCart::App::cb_init_request
+    build_page: $SkeletonCart::SkeletonCart::App::cb_build_page
+

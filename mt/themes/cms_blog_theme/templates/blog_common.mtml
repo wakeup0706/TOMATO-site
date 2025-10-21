@@ -1,0 +1,30 @@
+					<section class="article">
+						<h4 class="title"><$MTEntryTitle encode_html="1"$></h4>
+						<div class="box<MTIf tag="image01"> imgleft</MTIf>">
+<MTIf tag="image01">
+							<div class="image">
+								<div class="square">
+<MTImage01Asset>
+<MTSetVarBlock name="blog_image"><img src="<$MTAssetThumbnailURLLimitSize width="198" height="198"$>" alt=""></MTSetVarBlock>
+<MTIf tag="EntryBody">
+									<a href="<$MTEntryPermalink$>"><$MTVar name="blog_image"$></a>
+<MTElse>
+									<span><$MTVar name="blog_image"$></span>
+</MTIf>
+</MTImage01Asset>
+								</div>
+							</div>
+</MTIf>
+							<div class="inner">
+								<p class="date"><$MTEntryDate format="%Y年%m月%d日"$></p>
+<MTIf tag="EntryBody">
+								<p class="text">
+									<$MTEntryBody remove_html="1" regex_replace="/(\s)|(&.+?;)/g","" trim_to="150+..."$>
+								</p>
+								<p class="button">
+									<a href="<$MTEntryPermalink$>"><img src="/image/blog_more_off.jpg" alt="もっと見る"></a>
+								</p>
+</MTIf>
+							</div>
+						</div>
+					</section>

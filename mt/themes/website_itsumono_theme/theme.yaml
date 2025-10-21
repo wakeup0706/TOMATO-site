@@ -1,0 +1,44 @@
+---
+label: いつものウェブサイト
+name: いつものウェブサイト
+id: website_itsumono_theme
+version: 1.0
+author_link: ''
+author_name: master
+class: website
+description: ''
+elements:
+  template_set:
+    component: ~
+    importer: template_set
+    data:
+      base_path: templates
+      label: 'exported_template set'
+      templates:
+        index:
+          company:
+            label: 会社概要
+            outfile: './company.php'
+            rebuild_me: 1
+          contact:
+            label: お問い合わせ
+            outfile: './contact.php'
+            rebuild_me: 1
+          contact_thanks:
+            label: お問い合わせ：送信完了
+            outfile: './thanks.php'
+            rebuild_me: 1
+          contact_config:
+            label: ★メール設定（config.cgi）
+            outfile: './mailform/mailformpro/config.cgi'
+            rebuild_me: 1
+        module:
+          tmpl_config:
+            label: config
+          tmpl_header:
+            label: header
+          tmpl_footer:
+            label: footer
+          tmpl_seo:
+            label: seo
+

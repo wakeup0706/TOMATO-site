@@ -1,0 +1,92 @@
+---
+label: 'オンラインショップのテーマ'
+name: 'オンラインショップのテーマ'
+id: cms_cart_theme
+version: 1.0
+author_link: ''
+class: blog
+description: ''
+elements:
+  template_set:
+    component: ~
+    importer: template_set
+    data:
+      base_path: templates
+      label: 'exported_template set'
+      templates:
+        archive:
+          item_category:
+            label: カテゴリ別商品一覧
+            mappings:
+              category:
+                archive_type: Category
+                file_template: '%c/%i'
+                preferred: 1
+        index:
+          redirect:
+            label: '(リダイレクト)'
+            outfile: './index.html'
+            rebuild_me: 1
+          item_category_list:
+            label: '<Include>カテゴリリスト'
+            outfile: '../include/item_category.php'
+            rebuild_me: 1
+          item_pickup:
+            label: '<Include>おすすめ商品（トップページ）'
+            outfile: '../include/item_pickup.php'
+            rebuild_me: 1
+          item_data:
+            label: 商品データ（item.dat）
+            outfile: '../cart/databox/item.dat'
+            rebuild_me: 1
+          cart_01:
+            label: '<cart_01>_tpl_cart.html（カートの中身）'
+            outfile: '../cart/_tpl_cart.html'
+            rebuild_me: 1
+          cart_02:
+            label: '<cart_02>_tpl_regi.html（お客様情報・お届け先情報の入力）'
+            outfile: '../cart/_tpl_regi.html'
+            rebuild_me: 1
+          cart_03:
+            label: '<cart_03>_tpl_regi_conf.html（入力内容の確認）'
+            outfile: '../cart/_tpl_regi_conf.html'
+            rebuild_me: 1
+          cart_04:
+            label: '<cart_04>_tpl_regi_comp.html（購入手続完了）'
+            outfile: '../cart/_tpl_regi_comp.html'
+            rebuild_me: 1
+          cart_05:
+            label: '<cart_05>_tpl_error.html（エラーページ）'
+            outfile: '../cart/_tpl_error.html'
+            rebuild_me: 1
+          cart_06:
+            label: '<cart_06>_tpl_mail_order.txt（受注メール）'
+            outfile: '../cart/_tpl_mail_order.txt'
+            rebuild_me: 1
+          cart_07:
+            label: '<cart_07>_tpl_mail_user.txt（ご注文メール）'
+            outfile: '../cart/_tpl_mail_user.txt'
+            rebuild_me: 1
+          item_all:
+            label: 商品一覧
+            outfile: '../item.php'
+            rebuild_me: 1
+          cart_init:
+            label: '★カート設定（init.php）'
+            outfile: '../cart/init.php'
+            rebuild_me: 1
+        individual:
+          item_detail:
+            label: 商品詳細
+            mappings:
+              individual:
+                archive_type: Individual
+                file_template: '%c/item_%f'
+                preferred: 1
+        module:
+          cart_button:
+            label: 購入ボタン
+          cart_conf:
+            label: cart_conf
+          item_common:
+            label: item_common

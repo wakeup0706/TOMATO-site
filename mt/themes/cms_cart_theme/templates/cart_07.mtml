@@ -1,0 +1,112 @@
+<$MTInclude module="cart_conf"$>
+{$slip_user_name}　様
+
+この度はご注文いただきありがとうございます。
+Webサイトより、以下のご注文を受け付けました。
+以下の通りご注文控えをお送りいたします。
+
+{if $slip_payment_way == '1' || $slip_payment_way == '2'}ご入金確認後、商品を発送いたします。
+下記のお支払い口座へ商品代金をお支払い願います。
+{elseif $slip_payment_way == '3' || $slip_payment_way == '6' || $slip_payment_way == '7' || $slip_payment_way == '8' || $slip_payment_way == '9' || $slip_payment_way == '10' || $slip_payment_way == '11'}商品は代金引換にて発送いたします。
+商品お届け時に配達員へ代金をお支払い願います。
+{elseif $slip_payment_way == '4' || $slip_payment_way == '5'}ご入金確認後、商品を発送いたします。
+カード決済前に画面を閉じてしまった場合などは、下記までお問い合せ願います。{/if}
+
+またのご利用をお待ちしております。
+
+■ご注文番号
+――――――――――――――――――――――――――――――――
+{$slip_id}
+
+■購入商品
+――――――――――――――――――――――――――――――――
+{foreach name="loop1" from=$reclst item="datnum" }
+[{$datnum.cart_item_item_id}]　{$datnum.cart_item_name}{if $datnum.cart_item_weight != NULL}　重量:{$datnum.cart_item_weight/1000}kg{/if}{if $datnum.cart_item_opt1 != NULL }　{$cart_item_opt1_label}:{$datnum.cart_item_opt1}{/if}{if $datnum.cart_item_opt2 != NULL }　{$cart_item_opt2_label}:{$datnum.cart_item_opt2}{/if}{if $datnum.cart_item_opt3 != NULL }　{$cart_item_opt3_label}:{$datnum.cart_item_opt3}{/if}{if $datnum.cart_item_opt4 != NULL }　{$cart_item_opt4_label}:{$datnum.cart_item_opt4}{/if}{if $datnum.cart_item_opt5 != NULL }　{$cart_item_opt5_label}:{$datnum.cart_item_opt5}{/if}{if $datnum.cart_item_opt6 != NULL }　{$cart_item_opt6_label}:{$datnum.cart_item_opt6}{/if}{if $datnum.cart_item_opt7 != NULL }　{$cart_item_opt7_label}:{$datnum.cart_item_opt7}{/if}{if $datnum.cart_item_opt8 != NULL }　{$cart_item_opt8_label}:{$datnum.cart_item_opt8}{/if}{if $datnum.cart_item_opt30 != NULL }　{$cart_item_opt30_label}:{$datnum.cart_item_opt30}{/if}　{$datnum.cart_item_price|number_format} × {$datnum.cart_item_amount}
+{/foreach}
+----------------------------------------------------------------
+商品小計：{$slip_subtotal|number_format}円
+消費税額：{if $slip_tax == 0}内税{else}{$slip_tax|number_format}円{/if}
+{if $slip_weight != NULL}総 重 量：{$slip_weight/1000}kg{/if}
+送　　料：{$slip_postage|number_format}円
+手 数 料：{$slip_fee|number_format}円
+----------------------------------------------------------------
+購入合計：{$slip_payment|number_format}円
+
+■お客様情報
+――――――――――――――――――――――――――――――――
+お名前　：{$slip_user_name}（{$slip_user_name_kana}）
+ご住所　：〒{$slip_user_post}
+　　　　　{$slip_user_prefecture|pref_id2str}{$slip_user_city}{$slip_user_address1}{$slip_user_address2}
+電話番号：{$slip_user_tel}
+{if $slip_user_fax != NULL }
+FAX番号 ：{$slip_user_fax}
+{/if}
+E-mail　：{$slip_user_mail}
+{if $slip_user_opt1 != NULL }
+性別　　：{$slip_user_opt1}
+{/if}
+
+■お支払い方法・配送日時指定
+――――――――――――――――――――――――――――――――
+支払方法：{$slip_payment_way_Str}
+日時希望：{if $slip_delivery_date_day != NULL }{$slip_delivery_date_mon}月{$slip_delivery_date_day}日　{/if}配送時間　{$slip_delivery_time_category|arystr_id2str:"指定なし,午前,14時-16時,16時-18時,18時-20時,19時-21時"}
+
+{if $slip_payment_way == '1'}
+　・銀行振込をご選択のお客様へ
+　　下記の口座にご購入代金をお振り込みください。
+
+	金融機関名　●●●
+	支店名　　　●●●
+	口座番号　　●●●
+	口座の種類　●●●
+	振込先名　　●●●
+
+{elseif $slip_payment_way == '2'}
+　・郵便振替をご選択のお客様へ
+　　下記の口座にご購入代金をお振り込みください。
+
+	金融機関名　●●●
+	支店名　　　●●●
+	口座番号　　●●●
+	口座の種類　●●●
+	振込先名　　●●●
+
+{elseif $slip_payment_way == '3' || $slip_payment_way == '6' || $slip_payment_way == '7' || $slip_payment_way == '8' || $slip_payment_way == '9' || $slip_payment_way == '10' || $slip_payment_way == '11'}
+　・代金引換をご選択のお客様へ
+　　商品配達時に配達員へご購入代金をお支払いください。
+
+{elseif $slip_payment_way == '4'}
+　・クレジットカードをご選択のお客様へ
+　　購入完了画面で表示されるカード決済の画面を決済前に
+　　閉じてしまった場合などは、下記連絡先までご連絡願います。
+
+{elseif $slip_payment_way == '5'}
+　・Paypalカードをご選択のお客様へ
+　　購入完了画面で表示されるPaypalカード決済の画面を決済前に
+　　閉じてしまった場合などは、下記連絡先までご連絡願います。
+{/if}
+
+{if $slip_delivery_flg != NULL }
+■別の住所へ送付する
+――――――――――――――――――――――――――――――――
+お名前　　：{$slip_delivery_name}
+ご住所　　：〒{$slip_delivery_post}　{$slip_delivery_prefecture|pref_id2str}{$slip_delivery_city}{$slip_delivery_address1}{$slip_delivery_address2}
+電話番号　：{$slip_delivery_tel}
+ギフト包装：{$slip_delivery_opt1}
+{/if}
+
+■その他
+――――――――――――――――――――――――――――――――
+{$slip_memo}
+
+<MTIgnore>
+{* //for Member Admin System
+会員情報更新：{if $slip_member_regst_sw == '1'}更新する{else}更新しない{/if}
+*}
+</MTIgnore>
+
+以上
+
+上記の内容に覚えがない、または内容が誤っている場合などは、
+下記までご連絡いただけますようお願いいたします。
+<$MTVar name="shopinfo_mail"$>

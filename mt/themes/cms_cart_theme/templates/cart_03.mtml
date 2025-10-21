@@ -1,0 +1,244 @@
+<MTSetVars>
+	pagekey=regi_conf
+</MTSetVars>
+<$MTInclude module="cart_conf"$>
+<MTVar name="cart_header">
+
+				<ul class="menu">
+					<li><a href="cart.php?qp0=idx&qp1=v">カートの中身</a></li>
+					<li><a href="cart.php?qp0=reg">お客様情報<br>お届け先情報入力</a></li>
+					<li class="on">内容確認</li>
+					<li>お申し込み完了</li>
+				</ul>
+
+				<h2>ご購入商品、お客様情報をご確認ください。</h2>
+
+				<p class="text mgb30">
+					ご確認後、<span>この内容で購入する</span>をクリックしてご注文を完了してください。
+				</p>
+
+				<h3>ご注文の商品</h3>
+
+				<div id="check">
+
+					<div class="cart">
+
+						<ul>
+							<li class="title">	<!-- 見出し -->
+								<p class="product">商品名</p>
+<MTIf name="optionflg" eq="on">
+								<p class="option">オプション</p>
+</MTIf>
+								<p class="price">単価</p>
+								<p class="quantity">数量</p>
+								<p class="subtotal">小計</p>
+							</li>
+							<!-- title -->
+{foreach name="loop1" from=$reclst item="datnum" }
+							<li class="box">
+								<div class="product">	<!-- 商品名と画像 -->
+									<div class="data">
+	{if $datnum.cart_item_opt9 != NULL }
+										<p class="img"><a href="{$datnum.cart_item_opt10}"><img src="{$datnum.cart_item_opt9}" alt="{$datnum.cart_item_name}"></a></p>
+	{/if}
+										<p class="name">
+											<a href="{$datnum.cart_item_opt10}">{$datnum.cart_item_name}</a>
+										</p>
+									</div>
+								</div>
+								<!-- .product -->
+<MTIf name="optionflg" eq="on">
+								<div class="option">	<!-- オプション （例）サイズ -->
+									{if $datnum.cart_item_weight != NULL}<dl><dt>重量</dt><dd>{$datnum.cart_item_weight/1000}kg</dd></dl>{/if}
+									{if $datnum.cart_item_opt1 != NULL }<dl><dt>{$cart_item_opt1_label}</dt><dd>{$datnum.cart_item_opt1}</dd></dl>{/if}
+									{if $datnum.cart_item_opt2 != NULL }<dl><dt>{$cart_item_opt2_label}</dt><dd>{$datnum.cart_item_opt2}</dd></dl>{/if}
+									{if $datnum.cart_item_opt3 != NULL }<dl><dt>{$cart_item_opt3_label}</dt><dd>{$datnum.cart_item_opt3}</dd></dl>{/if}
+									{if $datnum.cart_item_opt4 != NULL }<dl><dt>{$cart_item_opt4_label}</dt><dd>{$datnum.cart_item_opt4}</dd></dl>{/if}
+									{if $datnum.cart_item_opt5 != NULL }<dl><dt>{$cart_item_opt5_label}</dt><dd>{$datnum.cart_item_opt5}</dd></dl>{/if}
+									{if $datnum.cart_item_opt6 != NULL }<dl><dt>{$cart_item_opt6_label}</dt><dd>{$datnum.cart_item_opt6}</dd></dl>{/if}
+									{if $datnum.cart_item_opt7 != NULL }<dl><dt>{$cart_item_opt7_label}</dt><dd>{$datnum.cart_item_opt7}</dd></dl>{/if}
+									{if $datnum.cart_item_opt8 != NULL }<dl><dt>{$cart_item_opt8_label}</dt><dd>{$datnum.cart_item_opt8}</dd></dl>{/if}
+									{if $datnum.cart_item_opt30 != NULL }<dl><dt>{$cart_item_opt30_label}</dt><dd>{$datnum.cart_item_opt30}</dd></dl>{/if}
+								</div>
+								<!-- .option -->
+</MTIf>
+								<div class="price">		<!-- 単価 -->
+									<p>{$datnum.cart_item_price|number_format}<span class="space">円</span></p>
+								</div>
+								<!-- .price -->
+								<div class="quantity">		<!-- 数量 -->
+									<p class="data">
+{php}
+    $item = $this->get_template_vars(datnum);
+    $ret = intval($item['cart_item_amount']);
+    $itemcount += $ret;
+    $this->assign("itemcount", $itemcount);
+{/php}
+										{$datnum.cart_item_amount}
+									</p>
+								</div>
+								<!-- .quantity -->
+								<div class="subtotal">
+									<p class="data">
+										{$datnum.cart_item_price_sum|number_format}<span class="space">円</span>
+									</p>
+								</div>
+								<!-- .subtotal -->
+							</li>
+							<!-- .box -->
+{/foreach}
+						</ul>
+
+					</div>
+					<!-- .cart -->
+
+					<div class="grand_total">
+						<div class="total">
+							<dl>
+								<dt>点数</dt>
+								<dd>{$itemcount}</dd>
+							</dl>
+				{if $slip_weight != NULL}
+							<dl>
+								<dt>総重量</dt>
+								<dd>{$slip_weight/1000}kg</dd>
+							</dl>
+				{/if}
+							<dl class="last">
+								<dt>商品小計<span class="tax">（+消費税）</span></dt>
+								<dd>
+									{$slip_subtotal|number_format}<span class="space">円</span><span class="tax">（{if $slip_tax == 0}内税{else}{$slip_tax|number_format}<span class="space">円</span>{/if}）</span>
+						{if $slip_discount_price != 0}
+								{if $slip_discount_type=='1'}
+										（{$slip_discount_price|number_format}円引）
+									{elseif $slip_discount_type=='2'}
+										（{$slip_discount_val}％OFF）
+								{/if}
+						{/if}
+								</dd>
+							</dl>
+						</div>
+						<div class="total last">
+							<dl>
+								<dt>送料</dt>
+								<dd>{$slip_postage|number_format}<span class="space">円</span></dd>
+							</dl>
+							<dl>
+								<dt>手数料</dt>
+								<dd>{$slip_fee|number_format}<span class="space">円</span></dd>
+							</dl>
+							<dl class="last">
+								<dt>お支払合計</dt>
+								<dd>{$slip_payment|number_format}<span class="space">円</span></dd>
+							</dl>
+						</div>
+					</div>
+					<!-- .grand_total -->
+
+					<div class="form_view">
+
+						<h3>お客様（ご注文者様）情報</h3>
+						<table summary="UserInformation" class="form">
+							<tr>
+								<th>お名前（フリガナ）</th>
+								<td>{$slip_user_name}（{$slip_user_name_kana}）</td>
+							</tr>
+							<tr>
+								<th>住所</th>
+								<td>
+									〒{$slip_user_post}
+									<span class="block">{$slip_user_prefecture|pref_id2str}{$slip_user_city}{$slip_user_address1}{$slip_user_address2}</span>
+								</td>
+							</tr>
+							<tr>
+								<th>電話番号</th>
+								<td>{$slip_user_tel}</td>
+							</tr>
+							<tr>
+								<th>FAX番号</th>
+								<td>{$slip_user_fax}</td>
+							</tr>
+							<tr>
+								<th>E-mail</th>
+								<td>{$slip_user_mail}</td>
+							</tr>
+						</table>
+
+						<h3>お支払い方法・配送日時指定</h3>
+						<table summary="PaymentAndDelivery" class="form">
+							<tr>
+								<th>お支払い方法</th>
+								<td>{$slip_payment_way_Str}</td>
+							</tr>
+							<tr>
+								<th>配送希望日時</th>
+								<td>
+									{if $slip_delivery_date_day != NULL }
+										{$slip_delivery_date_mon}月 {$slip_delivery_date_day}日　
+									{/if}
+									配送時間 {$slip_delivery_time_category|arystr_id2str:"指定なし,午前,14時-16時,16時-18時,18時-20時,19時-21時"}
+								</td>
+							</tr>
+						</table>
+
+				{if $slip_delivery_flg != NULL }
+						<h3>ご注文者様と別の住所へ送付する</h3>
+						<table summary="AnoterAddress" class="form">
+							<tr>
+								<th>お届け先のお名前</th>
+								<td>{$slip_delivery_name}</td>
+							</tr>
+							<tr>
+								<th>お届け先住所</th>
+								<td>
+									〒{$slip_delivery_post}
+									<span class="block">{$slip_delivery_prefecture|pref_id2str}{$slip_delivery_city}{$slip_delivery_address1}{$slip_delivery_address2}</span>
+								</td>
+							</tr>
+							<tr>
+								<th>お届け先電話番号</th>
+								<td>{$slip_delivery_tel}</td>
+							</tr>
+<MTIf name="giftflg" eq="on">
+							<tr>
+								<th>ギフト包装</th>
+								<td>{$slip_delivery_opt1}</td>
+							</tr>
+</MTIf>
+						</table>
+				{/if}
+
+						<h3>その他</h3>
+						<table summary="Message" class="form">
+							<tr>
+								<th>連絡事項</th>
+								<td>{$slip_memo|nl2br}</td>
+							</tr>
+<MTIgnore>
+{* for Member Admin System
+{if $login_id != NULL}
+						<tr>
+							<th>会員情報更新</th>
+							<td>{if $slip_member_regst_sw == '1'}更新する{else}更新しない{/if}</td>
+						</tr>
+{/if}
+*}
+</MTIgnore>
+						</table>
+
+					</div>
+					<!-- .form_view -->
+
+					<p class="decide text mgb30">上記でご注文を確定する場合、<span>この内容で購入する</span>をクリックしてください。</p>
+
+					<div class="link_btn">
+						<div class="right full">
+							<input type="button" value="前の画面に戻る" class="prev" onClick="location.href='cart.php?qp0=reg'">
+							<input type="submit" value="この内容で購入する" class="next" onClick="location.href='cart.php?qp0=reg&qp1=nccb'">
+						</div>
+					</div>
+
+				</div>
+				<!-- #cart -->
+
+<MTVar name="cart_footer">　

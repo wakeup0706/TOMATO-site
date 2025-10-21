@@ -1,0 +1,124 @@
+name: EntryFields
+id: EntryFields
+description: 
+author_name: 
+version: 1.00
+schema_version: 1.00
+object_types:
+  entry:
+    input01:
+      type: text
+      revisioned: 1
+      acf:
+        type: text
+        label: インプット01
+        tag: input01
+    input02:
+      type: text
+      revisioned: 1
+      acf:
+        type: text
+        label: インプット02
+        tag: input02
+    input03:
+      type: text
+      revisioned: 1
+      acf:
+        type: text
+        label: インプット03
+        tag: input03
+    input04:
+      type: text
+      revisioned: 1
+      acf:
+        type: text
+        label: インプット04
+        tag: input04
+    input05:
+      type: text
+      revisioned: 1
+      acf:
+        type: text
+        label: インプット05
+        tag: input05
+    textarea01:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テキストエリア01
+        tag: textarea01
+    textarea02:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テキストエリア02
+        tag: textarea02
+    textarea03:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テキストエリア03
+        tag: textarea03
+    textarea04:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テキストエリア04
+        tag: textarea04
+    textarea05:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テキストエリア05
+        tag: textarea05
+    table01:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テーブル01
+        tag: table01
+    table02:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テーブル02
+        tag: table02
+    table03:
+      type: text
+      revisioned: 1
+      acf:
+        type: textarea
+        label: テーブル03
+        tag: table03
+    image01:
+      type: integer
+      revisioned: 1
+      acf:
+        type: image
+        label: イメージ01
+        tag: image01
+    image02:
+      type: integer
+      revisioned: 1
+      acf:
+        type: image
+        label: イメージ02
+        tag: image02
+    imglayout:
+      type: string
+      size: 255
+      revisioned: 1
+      acf:
+        type: select
+        label: 画像の配置
+        tag: imglayout
+        options: 
+          - 右寄せ
+          - 左寄せ

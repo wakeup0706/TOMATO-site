@@ -1,0 +1,65 @@
+@charset 'UTF-8';
+
+.concept-blessing{
+	margin-bottom: 70px;
+}
+.box01{
+	margin-bottom: 50px;
+}
+.box01 .text{
+	margin-bottom: 40px;
+	text-align: center;
+}
+.box02{
+	position: relative;
+}
+.box02 .image{
+	position: absolute;
+	top:0;
+	left: -15px;
+}
+.box02 dl{
+	background: #ffefee;
+	border-radius: 30px;
+	padding: 25px 30px 23px 225px;
+	max-width: 1080px;
+	margin: 0 0 0 auto;
+}
+.box02 dl dt{
+	color: #e53f1e;
+	font-size: 3rem;
+	line-height: 1.67;
+}
+/*-----------------------*/
+.concept-flow{
+	margin-bottom: 20px;
+}
+.concept-flow .box{
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+.concept-flow .box dl{
+	width: 360px;
+	margin-bottom: 50px;
+	border: 1px solid #254717;
+	padding: 35px 30px 20px;
+	background: url("../image/icon04.png") top left no-repeat;
+	position: relative;
+}
+.concept-flow .box dl .number{
+	position: absolute;
+	top:8px;
+	left: 8px;
+	color: #fff;
+	line-height: 1;
+	font-size: 2rem;
+}
+.concept-flow .box dl dt:nth-child(2){
+	font-weight: bold;
+	line-height: 1.67;
+	font-size: 3rem;
+}
+.concept-flow .box dl:last-child{
+	background:#f0ffe9 url("../image/icon04.png") top left no-repeat;
+}

@@ -1,0 +1,52 @@
+---
+label: ブログのテーマ
+name: ブログのテーマ
+id: blog_tempset
+version: 1.0.0
+author_link: ''
+class: blog
+description: ''
+elements:
+  template_set:
+    component: ~
+    importer: template_set
+    data:
+      base_path: templates
+      label: 'exported_template set'
+      templates:
+        index:
+          redirect:
+            label: '(リダイレクト)'
+            outfile: './index.html'
+            rebuild_me: 1
+          blog_all:
+            label: ブログ一覧
+            outfile: '../blog.php'
+            rebuild_me: 1
+        archive:
+          blog_archive:
+            label: 月別ブログ一覧
+            mappings:
+              monthly:
+                archive_type: Monthly
+                file_template: '%y/%m/%i'
+                preferred: 1
+              daily:
+                archive_type: Daily
+                file_template: '%y/%m/%d/%i'
+                preferred: 1
+        individual:
+          blog_detail:
+            label: ブログ詳細
+            mappings:
+              individual:
+                archive_type: Individual
+                file_template: '<MTIf tag="EntryBody">%y/%m/blog_%f</MTIf>'
+                preferred: 1
+        module:
+          tmpl_blog_calendar:
+            label: blog_calendar
+          tmpl_blog_archive:
+            label: blog_archive
+          blog_common:
+            label: blog_common

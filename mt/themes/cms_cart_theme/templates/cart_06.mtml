@@ -1,0 +1,58 @@
+サイトご担当者　様
+
+Webサイトより、以下の注文を受け付けました。
+
+■ご注文番号
+――――――――――――――――――――――――――――――――
+{$slip_id}
+
+■購入商品
+――――――――――――――――――――――――――――――――
+{foreach name="loop1" from=$reclst item="datnum" }
+[{$datnum.cart_item_item_id}]　{$datnum.cart_item_name}{if $datnum.cart_item_weight != NULL}　重量:{$datnum.cart_item_weight/1000}kg{/if}{if $datnum.cart_item_opt1 != NULL }　{$cart_item_opt1_label}:{$datnum.cart_item_opt1}{/if}{if $datnum.cart_item_opt2 != NULL }　{$cart_item_opt2_label}:{$datnum.cart_item_opt2}{/if}{if $datnum.cart_item_opt3 != NULL }　{$cart_item_opt3_label}:{$datnum.cart_item_opt3}{/if}{if $datnum.cart_item_opt4 != NULL }　{$cart_item_opt4_label}:{$datnum.cart_item_opt4}{/if}{if $datnum.cart_item_opt5 != NULL }　{$cart_item_opt5_label}:{$datnum.cart_item_opt5}{/if}{if $datnum.cart_item_opt6 != NULL }　{$cart_item_opt6_label}:{$datnum.cart_item_opt6}{/if}{if $datnum.cart_item_opt7 != NULL }　{$cart_item_opt7_label}:{$datnum.cart_item_opt7}{/if}{if $datnum.cart_item_opt8 != NULL }　{$cart_item_opt8_label}:{$datnum.cart_item_opt8}{/if}{if $datnum.cart_item_opt30 != NULL }　{$cart_item_opt30_label}:{$datnum.cart_item_opt30}{/if}　{$datnum.cart_item_price|number_format} × {$datnum.cart_item_amount}
+{/foreach}
+----------------------------------------------------------------
+商品小計：{$slip_subtotal|number_format}円
+消費税額：{if $slip_tax == 0}内税{else}{$slip_tax|number_format}円{/if}
+{if $slip_weight != NULL}総 重 量：{$slip_weight/1000}kg{/if}
+送　　料：{$slip_postage|number_format}円
+手 数 料：{$slip_fee|number_format}円
+----------------------------------------------------------------
+購入合計：{$slip_payment|number_format}円
+
+■お客様情報
+――――――――――――――――――――――――――――――――
+お名前　：{$slip_user_name}（{$slip_user_name_kana}）
+ご住所　：〒{$slip_user_post}
+　　　　　{$slip_user_prefecture|pref_id2str}{$slip_user_city}{$slip_user_address1}{$slip_user_address2}
+電話番号：{$slip_user_tel}
+{if $slip_user_fax != NULL }
+FAX番号 ：{$slip_user_fax}
+{/if}
+E-mail　：{$slip_user_mail}
+{if $slip_user_opt1 != NULL }
+性別　　：{$slip_user_opt1}
+{/if}
+
+■お支払い方法・配送日時指定
+――――――――――――――――――――――――――――――――
+支払方法：{$slip_payment_way_Str}
+日時希望：{if $slip_delivery_date_day != NULL }{$slip_delivery_date_mon}月{$slip_delivery_date_day}日　{/if}配送時間　{$slip_delivery_time_category|arystr_id2str:"指定なし,午前,14時-16時,16時-18時,18時-20時,19時-21時"}
+
+{if $slip_delivery_flg != NULL }
+■別の住所へ送付する
+――――――――――――――――――――――――――――――――
+お名前　：{$slip_delivery_name}
+ご住所　：〒{$slip_delivery_post}　{$slip_delivery_prefecture|pref_id2str}{$slip_delivery_city}{$slip_delivery_address1}{$slip_delivery_address2}
+電話番号：{$slip_delivery_tel}
+{if $slip_delivery_opt1 != NULL }
+ギフト包装：{$slip_delivery_opt1}
+{/if}
+{/if}
+
+■その他
+――――――――――――――――――――――――――――――――
+{$slip_memo}
+
+
+以上

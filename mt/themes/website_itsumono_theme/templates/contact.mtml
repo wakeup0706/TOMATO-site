@@ -1,0 +1,121 @@
+<MTSetVars>
+	pagetitle=お問い合わせ
+	pagecode=contact
+	addcss=<link href="mailform/mfp.statics/mailformpro.css" rel="stylesheet">
+	addjs=<script id="mfpjs" src="mailform/mailformpro/mailformpro.cgi"></script>
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section id="mail" class="section">
+			<h3 class="headding">メールフォーム</h3>
+			<p class="contact-text">
+				メール受付確認のため、メール送信後に自動受信確認メールをお送りいたします。メールを送信されてからしばらくしても受信確認メールが届かない場合は、お手数ですがお電話（<span class="tellink"><$MTVar name="tel"$></span>）にてその旨をお問い合わせください。
+			</p>
+			<div id="mailform">
+				<form id="mailformpro">
+					<table class="table">
+						<tr>
+							<th>お問い合わせの種類<span class="req">※</span></th>
+							<td class="radiobtn">
+								<div class="column">
+									<div class="custom-control">
+										<input class="custom-control__radio" id="radio01" type="radio" name="お問い合わせの種類" value="ご予約" required>
+										<label class="custom-control__label" for="radio01">ご予約</label>
+									</div>
+									<div class="custom-control">
+										<input class="custom-control__radio" id="radio02" type="radio" name="お問い合わせの種類" value="お申込み" required>
+										<label class="custom-control__label" for="radio02">お申込み</label>
+									</div>
+									<div class="custom-control">
+										<input class="custom-control__radio" id="radio03" type="radio" name="お問い合わせの種類" value="お問い合わせ" required>
+										<label class="custom-control__label" for="radio03">お問い合わせ</label>
+									</div>
+								</div>
+								<div id="errormsg_お問い合わせの種類" class="mfp_err"></div>
+							</td>
+						</tr>
+						<tr class="row01">
+							<th>ご希望の日にち</th>
+							<td>
+								<input type="text" name="ご希望の日にち" value="" class="datepicker middle">
+								<span class="example03">クリックでカレンダー表示</span>
+							</td>
+						</tr>
+						<tr class="row01">
+							<th>ご希望の時間</th>
+							<td>
+								<div class="select">
+									<select name="ご希望の時間">
+										<option value="" selected="selected"></option>
+										<option value="10:00～">10:00～</option>
+										<option value="11:00～">11:00～</option>
+										<option value="12:00～">12:00～</option>
+										<option value="13:00～">13:00～</option>
+										<option value="14:00～">14:00～</option>
+										<option value="15:00～">15:00～</option>
+										<option value="16:00～">16:00～</option>
+									</select>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th>お名前</th>
+							<td>
+								<span class="example02">例）山田 太郎</span><br>
+								<input type="text" name="お名前">
+							</td>
+						</tr>
+						<tr>
+							<th>お名前（フリガナ）</th>
+							<td>
+								<span class="example02">例）ヤマダ タロウ</span><br>
+								<input type="text" name="お名前（フリガナ）">
+							</td>
+						</tr>
+						<tr>
+							<th>E-mail</th>
+							<td>
+								<span class="example02">例）sample@example.jp</span><br>
+								<input type="text" name="email" data-type="email">
+							</td>
+						</tr>
+						<tr>
+							<th>電話番号</th>
+							<td>
+								<span class="example02">例）0000-00-0000</span><br>
+								<input type="text" name="電話番号" class="middle">
+							</td>
+						</tr>
+						<tr>
+							<th>住所</th>
+							<td>
+								<span>郵便番号</span><br>
+								〒 <input type="text" name="郵便番号" data-address="住所1,住所1,住所1" class="postage"><br>
+								<span class="example">都道府県～市区町村（郵便番号を入れて頂くと自動で入ります）</span><br>
+								<input type="hidden" name="住所" data-join="住所1+ +住所2">
+								<input type="text" name="住所1"><br>
+								<span class="example">番地 / ビル・マンション名称</span><br>
+								<input type="text" name="住所2">
+							</td>
+						</tr>
+						<tr>
+							<th>お問い合わせ内容<span class="req">※</span></th>
+							<td>
+								<textarea name="お問い合わせ内容" required></textarea>
+							</td>
+						</tr>
+					</table>
+					<p class="submit">
+						<button type="submit"><img src="/image/submit_off.jpg" alt="送信"></button>
+					</p>
+				</form>
+			</div>
+		</section>
+		<section class="section privacy">
+			<h3 class="headding">プライバシーポリシー</h3>
+			<div class="box">
+<$MTVar name="privacy"$>
+			</div>
+		</section>
+<$MTInclude module="footer" parent="1"$>

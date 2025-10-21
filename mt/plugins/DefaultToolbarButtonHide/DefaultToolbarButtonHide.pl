@@ -1,0 +1,154 @@
+package MT::Plugin::DefaultToolbarButtonHide;
+
+use strict;
+use base qw( MT::Plugin );
+
+my $plugin = MT::Plugin::DefaultToolbarButtonHide->new({
+    id          => 'default_toolbar_button_hide',
+    key         => __PACKAGE__,
+    name        => 'Default Toolbar Button Hide',
+    description => '<__trans phrase="Hide the button in the default toolbar.">',
+    version     => '2.0',
+    author_name => 'Tomohiro Okuwaki',
+    author_link => 'http://www.tinybeans.net/blog/',
+    plugin_link => 'http://www.tinybeans.net/blog/download/mt-plugin/default-toolbar-button-hide.html',
+    l10n_class  => 'DefaultToolbarButtonHide::L10N',
+    blog_config_template => 'blog_config.tmpl',
+    settings    => new MT::PluginSettings([
+        ['opt_default_toolbar_inline', {Default => 0, Scope => 'blog'}],
+        ['opt_default_toolbar_hide', {Default => 0, Scope => 'blog'}],
+        ['opt_font_size_smaller', {Default => 0, Scope => 'blog'}],
+        ['opt_font_size_larger', {Default => 0, Scope => 'blog'}],
+        ['opt_bold', {Default => 0, Scope => 'blog'}],
+        ['opt_italic', {Default => 0, Scope => 'blog'}],
+        ['opt_underline', {Default => 0, Scope => 'blog'}],
+        ['opt_strikethrough', {Default => 0, Scope => 'blog'}],
+        ['opt_color', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_link', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_email', {Default => 0, Scope => 'blog'}],
+        ['opt_indent', {Default => 0, Scope => 'blog'}],
+        ['opt_outdent', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_unordered_list', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_ordered_list', {Default => 0, Scope => 'blog'}],
+        ['opt_enclosure_align_left', {Default => 0, Scope => 'blog'}],
+        ['opt_enclosure_align_center', {Default => 0, Scope => 'blog'}],
+        ['opt_enclosure_align_right', {Default => 0, Scope => 'blog'}],
+        ['opt_justify_left', {Default => 0, Scope => 'blog'}],
+        ['opt_justify_center', {Default => 0, Scope => 'blog'}],
+        ['opt_justify_right', {Default => 0, Scope => 'blog'}],
+        ['opt_spell_check', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_image', {Default => 0, Scope => 'blog'}],
+        ['opt_insert_file', {Default => 0, Scope => 'blog'}],
+        ['opt_toggle_wysiwyg', {Default => 0, Scope => 'blog'}],
+        ['opt_toggle_html', {Default => 0, Scope => 'blog'}],
+        ]),
+    registry => {
+        callbacks => {
+            'template_source.edit_entry' => \&hide_buttons,
+        },
+    }
+});
+MT->add_plugin($plugin);
+
+sub get_setting {
+    my $plugin = shift;
+    my ($value, $blog_id) = @_;
+    my %plugin_param;
+    
+    $plugin->load_config(\%plugin_param, 'blog:'.$blog_id);
+    $value = $plugin_param{$value};
+    unless ($value) {
+        $plugin->load_config(\%plugin_param, 'system');
+        $value = $plugin_param{$value};
+    }
+    $value;
+}
+
+sub hide_buttons {
+    my ($cb, $app, $tmpl_ref) = @_;
+    
+    my $blog_id = $app->param('blog_id');
+    
+    # Get the value of option
+    my $op_default_toolbar_inline = $plugin->get_setting('opt_default_toolbar_inline', $blog_id);
+    my $op_default_toolbar_hide   = $plugin->get_setting('opt_default_toolbar_hide', $blog_id);
+
+    my $op_font_size_smaller      = $plugin->get_setting('opt_font_size_smaller', $blog_id);
+    my $op_font_size_larger       = $plugin->get_setting('opt_font_size_larger', $blog_id);
+    my $op_bold                   = $plugin->get_setting('opt_bold', $blog_id);
+    my $op_italic                 = $plugin->get_setting('opt_italic', $blog_id);
+    my $op_underline              = $plugin->get_setting('opt_underline', $blog_id);
+    my $op_strikethrough          = $plugin->get_setting('opt_strikethrough', $blog_id);
+    my $op_color                  = $plugin->get_setting('opt_color', $blog_id);
+    my $op_insert_link            = $plugin->get_setting('opt_insert_link', $blog_id);
+    my $op_insert_email           = $plugin->get_setting('opt_insert_email', $blog_id);
+    my $op_indent                 = $plugin->get_setting('opt_indent', $blog_id);
+    my $op_outdent                = $plugin->get_setting('opt_outdent', $blog_id);
+    my $op_insert_unordered_list  = $plugin->get_setting('opt_insert_unordered_list', $blog_id);
+    my $op_insert_ordered_list    = $plugin->get_setting('opt_insert_ordered_list', $blog_id);
+    my $op_enclosure_align_left   = $plugin->get_setting('opt_enclosure_align_left', $blog_id);
+    my $op_enclosure_align_center = $plugin->get_setting('opt_enclosure_align_center', $blog_id);
+    my $op_enclosure_align_right  = $plugin->get_setting('opt_enclosure_align_right', $blog_id);
+    my $op_justify_left           = $plugin->get_setting('opt_justify_left', $blog_id);
+    my $op_justify_center         = $plugin->get_setting('opt_justify_center', $blog_id);
+    my $op_justify_right          = $plugin->get_setting('opt_justify_right', $blog_id);
+    my $op_spell_check            = $plugin->get_setting('opt_spell_check', $blog_id);
+    my $op_insert_image           = $plugin->get_setting('opt_insert_image', $blog_id);
+    my $op_insert_file            = $plugin->get_setting('opt_insert_file', $blog_id);
+    my $op_toggle_wysiwyg         = $plugin->get_setting('opt_toggle_wysiwyg', $blog_id);
+    my $op_toggle_html            = $plugin->get_setting('opt_toggle_html', $blog_id);
+
+    my $style = <<__MT__;
+<mt:setvarblock name="html_head" append="1">
+<style type="text/css">
+__MT__
+
+    # インライン設定（1行にする）
+    if ($op_default_toolbar_inline) {
+        $style .= <<'__MT__';
+#main #main-content .field-buttons-formatting {float: left; padding-right: 4px;};
+#main #main-content #ceb-container {margin-top: 4px;}
+#main #main-content #editor-content-enclosure {clear: both;}
+__MT__
+    }
+
+    # デフォルトボタンの一括非表示
+    if ($op_default_toolbar_hide) {
+        $style .= <<'__MT__';
+.field-buttons-formatting {display: none !important;};
+#ceb-container {display: block !important;};
+__MT__
+    }
+
+    # 各ボタンの非表示設定
+    $style .= ".command-font-size-smaller {display: none !important;}\n" if $op_font_size_smaller;
+    $style .= ".command-font-size-larger {display: none !important;}\n" if $op_font_size_larger;
+    $style .= ".command-bold {display: none !important;}\n" if $op_bold;
+    $style .= ".command-italic {display: none !important;}\n" if $op_italic;
+    $style .= ".command-underline {display: none !important;}\n" if $op_underline;
+    $style .= ".command-strikethrough {display: none !important;}\n" if $op_strikethrough;
+    $style .= ".command-color {display: none !important;}\n" if $op_color;
+    $style .= ".command-insert-link {display: none !important;}\n" if $op_insert_link;
+    $style .= ".command-insert-email {display: none !important;}\n" if $op_insert_email;
+    $style .= ".command-indent {display: none !important;}\n" if $op_indent;
+    $style .= ".command-outdent {display: none !important;}\n" if $op_outdent;
+    $style .= ".command-insert-unordered-list {display: none !important;}\n" if $op_insert_unordered_list;
+    $style .= ".command-insert-ordered-list {display: none !important;}\n" if $op_insert_ordered_list;
+    $style .= ".command-enclosure-align-left {display: none !important;}\n" if $op_enclosure_align_left;
+    $style .= ".command-enclosure-align-center {display: none !important;}\n" if $op_enclosure_align_center;
+    $style .= ".command-enclosure-align-right {display: none !important;}\n" if $op_enclosure_align_right;
+    $style .= ".command-justify-left {display: none !important;}\n" if $op_justify_left;
+    $style .= ".command-justify-center {display: none !important;}\n" if $op_justify_center;
+    $style .= ".command-justify-right {display: none !important;}\n" if $op_justify_right;
+    $style .= ".command-spell-check {display: none !important;}\n" if $op_spell_check;
+    $style .= ".command-insert-image {display: none !important;}\n" if $op_insert_image;
+    $style .= ".command-insert-file {display: none !important;}\n" if $op_insert_file;
+    $style .= ".command-toggle-wysiwyg {display: none !important;}\n" if $op_toggle_wysiwyg;
+    $style .= ".command-toggle-html {display: none !important;}\n" if $op_toggle_html;
+
+    $style .= '</style></mt:setvarblock>';
+
+    $$tmpl_ref = $style . $$tmpl_ref;
+}
+
+1;

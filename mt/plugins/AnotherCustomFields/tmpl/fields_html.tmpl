@@ -1,0 +1,18 @@
+<mt:if name="acf_is_asset">
+<script type="text/javascript" src="<mt:var name="static_uri">plugins/AnotherCustomFields/js/acf_asset.js"></script>
+</mt:if>
+<mt:loop name="acf_fields">
+<mt:var name="field_label" escape="html" setvar="label_encoded">
+<mt:var name="description" escape="html" setvar="desc_encoded">
+  <mtapp:setting
+     id="$field_id"
+     label="$label_encoded"
+     label_class="$label_class"
+     hint="$desc_encoded"
+     shown="$show_field"
+     content_class="$content_class"
+     show_hint="$show_hint"
+     required="$required">
+    <mt:var name="field_html">
+  </mtapp:setting>
+</mt:loop>

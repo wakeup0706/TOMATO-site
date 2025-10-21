@@ -1,0 +1,17 @@
+---
+author_link: ''
+author_name: master
+class: blog
+description: ''
+elements:
+  template_set:
+    component: ~
+    data:
+      base_path: templates
+      label: 'exported_template set'
+      templates:
+    importer: template_set
+id: theme_from_news
+label: 空のブログ
+name: 空のブログ
+version: 1.0

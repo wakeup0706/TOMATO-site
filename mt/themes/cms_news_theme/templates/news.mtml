@@ -1,0 +1,24 @@
+<MTSetVars>
+	pagetitle=新着情報一覧
+	pagecode=news
+	imgtitle=新着情報
+	page=10
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section">
+			<h3 class="headding">新着情報一覧</h3>
+			<div class="news-box">
+<MTRemoveBlank>
+<MTPageContents count="$page">
+<MTEntries>
+<$MTInclude module="news_common"$>
+<$MTPageSeparator$>
+</MTEntries>
+</MTPageContents>
+			</div>
+<$MTVar name="pagebute"$>
+</MTRemoveBlank>
+		</section>
+<$MTInclude module="footer" parent="1"$>

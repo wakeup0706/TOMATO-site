@@ -1,0 +1,72 @@
+name: AnotherCustomFields
+id: AnotherCustomFields
+author_name: <__trans phrase="Hajime Fujimoto">
+author_link: http://www.h-fj.com/blog/
+description: <__trans phrase="This plugins adds another custom fields functionality.">
+plugin_link: http://www.h-fj.com/blog/mt5plgdoc/anothercustomfields.php
+doc_link: http://www.h-fj.com/blog/mt5plgdoc/anothercustomfields.php
+l10n_class: AnotherCustomFields::L10N
+version: 1.21
+callbacks:
+  init_app: $AnotherCustomFields::AnotherCustomFields::ContextHandlers::install_tags
+  restore: $AnotherCustomFields::AnotherCustomFields::BackupRestore::restore
+applications:
+  cms:
+    callbacks:
+      template_param.edit_entry: $AnotherCustomFields::AnotherCustomFields::CMS::edit_entry
+      template_param.edit_page: $AnotherCustomFields::AnotherCustomFields::CMS::edit_entry
+      template_param.edit_category: $AnotherCustomFields::AnotherCustomFields::CMS::edit_category
+      template_param.edit_folder: $AnotherCustomFields::AnotherCustomFields::CMS::edit_category
+      template_param.edit_blog: $AnotherCustomFields::AnotherCustomFields::CMS::edit_blog
+      template_param.cfg_prefs: $AnotherCustomFields::AnotherCustomFields::CMS::cfg_prefs
+      template_param.edit_author: $AnotherCustomFields::AnotherCustomFields::CMS::edit_author
+#      template_param.edit_asset: $AnotherCustomFields::AnotherCustomFields::CMS::edit_asset_adm
+      template_param.footer: $AnotherCustomFields::AnotherCustomFields::CMS::add_footer
+      template_param.header: $AnotherCustomFields::AnotherCustomFields::CMS::add_header
+      template_param.asset_insert: $AnotherCustomFields::AnotherCustomFields::CMS::asset_insert
+      cms_pre_save.entry: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_entry
+      cms_pre_save.page: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_entry
+      cms_pre_save.category: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_category
+      cms_pre_save.folder: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_category
+      cms_pre_save.blog: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_blog
+      cms_pre_save.website: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_blog
+      cms_pre_save.author: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_author
+#      cms_pre_save.asset: $AnotherCustomFields::AnotherCustomFields::CMS::pre_save_author
+      cms_save_filter.entry: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.page: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.category: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.folder: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.blog: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.author: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_save_filter.asset: $AnotherCustomFields::AnotherCustomFields::CMS::save_filter
+      cms_pre_preview: $AnotherCustomFields::AnotherCustomFields::CMS::preview
+acf_field_types: $AnotherCustomFields::AnotherCustomFields::CMS::load_acf_field_types
+acf_field_classes:
+  entry: 1
+  category: 1
+  blog: 1
+  author: 1
+#  asset: 1
+acf_restore_classes:
+  entry:
+    - entry
+    - page
+  category:
+    - category
+    - folder
+  blog:
+    - blog
+    - website
+  author:
+    - author
+#  asset:
+#    - asset
+#    - file
+#    - image
+#    - video
+#    - audio
+tags:
+  function:
+    ACFOptionValue: $AnotherCustomFields::AnotherCustomFields::ContextHandlers::field_option_value
+    ACFOptionLabel: $AnotherCustomFields::AnotherCustomFields::ContextHandlers::field_option_label
+    ACFOptionCount: $AnotherCustomFields::AnotherCustomFields::ContextHandlers::field_option_count

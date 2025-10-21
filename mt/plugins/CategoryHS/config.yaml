@@ -1,0 +1,65 @@
+# plugin name
+id: CategoryHS
+name: CategoryHS
+version: 1.14
+
+# localization
+l10n_class: CategoryHS::L10N
+
+# object types
+schema_version: 1.1
+object_types:
+    category:
+        name_disabled:
+            type: boolean
+            not_null: 0
+            default: 0
+        plus_disabled:
+            type: boolean
+            not_null: 0
+            default: 0
+        dust_disabled:
+            type: boolean
+            not_null: 0
+            default: 0
+        kiji_disabled:
+            type: boolean
+            not_null: 0
+            default: 0
+        nolink_disabled:
+            type: boolean
+            not_null: 0
+            default: 0
+
+# settings
+config_template: config.tmpl
+settings:
+    category_enabled:
+        Default: 0
+    hide_category_enabled:
+        Default: 0
+    category_level_enabled:
+    category_link_desabled:
+        Default: 0
+    category_kiji_desabled:
+        Default: 0
+    category_dust_desabled:
+        Default: 0
+    category_plus_desabled:
+        Default: 0
+    category_name_desabled:
+        Default: 0
+    category_sort_desabled:
+        Default: 0
+    category_select_desabled:
+        Default: 0
+    category_toplevel_desabled:
+        Default: 0
+
+callbacks:
+    ##cms_save_filter.entry: $CategoryHS::CategoryHS::save_filter
+    cms_pre_save.category: $CategoryHS::CategoryHS::cms_pre_save_category
+    MT::App::CMS::template_param.list_category: $CategoryHS::CategoryHS::list_category
+    MT::App::CMS::template_param.edit_category: $CategoryHS::CategoryHS::edit_category
+    MT::App::CMS::template_param.edit_entry: $CategoryHS::CategoryHS::edit_entry
+

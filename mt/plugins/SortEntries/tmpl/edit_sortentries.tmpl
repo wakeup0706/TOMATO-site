@@ -1,0 +1,156 @@
+<mt:Ignore>########## SetVar [start] ##########</mt:Ignore>
+<mt:SetVarBlock name="page_title"><__trans_section component="sortentries"><mt:if name="new_object"><__trans phrase="Create Sort Entries"><mt:else><__trans phrase="Edit Sort Entries"></__trans_section></mt:if></mt:SetVarBlock>
+
+<mt:SetVar name="object_type" value="sortentries" />
+<mt:setvarblock name="system_msg">
+    <mt:if name="error">
+        <mtapp:statusmsg
+            id="generic-error"
+            class="error">
+            <mt:var name="error">
+        </mtapp:statusmsg>
+    </mt:if>
+    <mt:if name="saved">
+        <mtapp:statusmsg
+            id="saved"
+            class="success">
+            <__trans_section component="sortentries"><__trans phrase="Saved your changes."></__trans_section>
+        </mtapp:statusmsg>
+    </mt:if>
+</mt:setvarblock>
+
+<mt:SetVarBlock name="js_include" append="1">
+<link rel="stylesheet" href="<mt:StaticWebPath />plugins/SortEntries/css/SortEntries.css" type="text/css" media="screen" />
+<script type="text/javascript">
+/* <![CDATA[ */
+var staticWebPath = '<mt:StaticWebPath />';
+/* ]]> */
+</script>
+<script type="text/javascript" src="<mt:StaticWebPath />plugins/SortEntries/js/SortEntries.js"></script>
+
+</mt:SetVarBlock>
+<mt:Ignore>########## SetVar [ end ] ##########</mt:Ignore>
+
+
+<mt:Ignore>########## header [start] ##########</mt:Ignore>
+<$mt:include name="include/header.tmpl"$>
+<mt:Ignore>########## header [ end ] ##########</mt:Ignore>
+
+
+
+<mt:Ignore>########## div#main-content-inner [start] ##########</mt:Ignore>
+
+<mt:Ignore>########## 確認用 [start] ##########
+mt_version_id:<mt:var name="mt_version_id"><br />
+id:<mt:var name="id"><br />
+new_object:<mt:var name="new_object"><br />
+object_type:<mt:var name="object_type"><br />
+return_args:<mt:var name="return_args" escape="html"><br />
+magic_token:<mt:var name="magic_token"><br />
+########## 確認用 [start] ##########</mt:Ignore>
+
+<div id="sort-entries">
+
+<form action="<mt:var name="script_url">" method="post" id="edit_sortentries_form" name="edit_sortentries_form">
+    <input type="hidden" name="id" value="<mt:var name="id" escape="html">" />
+    <input type="hidden" name="blog_id" value="<mt:var name="blog_id" escape="html">" />
+    
+    
+    <input type="hidden" name="__mode" value="save" />
+    <input type="hidden" name="_type" value="<mt:var name="object_type">" />
+    <input type="hidden" name="return_args" value="<mt:var name="return_args" escape="html">" />
+    <input type="hidden" name="magic_token" value="<mt:var name="magic_token">" />
+    
+    <fieldset>
+        <mtapp:setting
+            id="title"
+            required="1"
+            label="<__trans phrase="Name">"
+            label_class="top-label">
+            <div class="textarea-wrapper">
+                <input type="text" name="title" id="title" class="full-width" value="<mt:var name="title" escape="html">" />
+            </div>
+        </mtapp:setting>
+    </fieldset>
+    <fieldset>
+        <!-- Not post -->
+        <mtapp:setting
+            id="sort-box"
+            label="<__trans phrase="Sort box">"
+            label_class="top-label">
+            <ol id="sort-box"></ol>
+        </mtapp:setting>
+    
+        <mt:if name="json"> 
+            <mtapp:setting
+                id="entry-box"
+                label="<__trans phrase="Json box">"
+                label_class="top-label">
+                <ul id="entry-box">
+                </ul>
+            </mtapp:setting>
+        <mt:else>
+            <mtapp:setting
+                id="entry-box"
+                label="<__trans phrase="Entry box">"
+                label_class="top-label">
+                <ul id="entry-box">
+                <mt:Entries include_blogs="$blog_id" lastn="0">
+                    <li id="entry-<mt:EntryId>"><a class="entry" href="#<mt:EntryId>"><mt:EntryTitle></a></li>
+                </mt:Entries>
+                </ul>
+            </mtapp:setting>
+        </mt:if>
+    
+        </fieldset>
+        <!-- / Not post -->
+    </fieldset>
+    <fieldset>
+        <mtapp:setting
+            id="excerpt"
+            label="<__trans phrase="Excerpt">"
+            label_class="top-label">
+            <div class="textarea-wrapper">
+                <textarea name="excerpt" id="excerpt" class="full-width short"><mt:var name="excerpt" escape="html"></textarea>
+            </div>
+        </mtapp:setting>
+    
+        <mtapp:setting
+            id="json"
+            label="<__trans phrase="JSON URL">"
+            label_class="top-label">
+            <div class="textarea-wrapper">
+                <input type="text" name="json" id="json" class="full-width mt-edit-field" value="<mt:var name="json" escape="html">" />
+            </div>
+        </mtapp:setting>
+    
+        <mtapp:setting
+            id="sort_ids"
+            required="1"
+            label="<__trans phrase="Sort IDs">"
+            label_class="top-label">
+            <div class="textarea-wrapper">
+                <input type="text" name="sort_ids" id="sort_ids" class="full-width mt-edit-field" value="<mt:var name="sort_ids" escape="html">" />
+            </div>
+        </mtapp:setting>
+    </fieldset>
+    
+    <mt:setvarblock name="action_buttons">
+    <button
+        id="submit-sort"
+        type="submit"
+        accesskey="s"
+        title="<__trans phrase="Save changes to these settings (s)">"
+        class="primary-button action"
+        ><__trans phrase="Save Changes"></button>
+    </mt:setvarblock>
+
+    <mt:include name="include/actions_bar.tmpl" bar_position="bottom" hide_pager="1" settings_bar="1">
+</form>
+<!-- /#sort-entries --></div>
+<mt:Ignore>########## div#main-content-inner [ end ] ##########</mt:Ignore>
+
+
+<mt:Ignore>########## footer [start] ##########</mt:Ignore>
+<$mt:include name="include/footer.tmpl"$>
+<mt:Ignore>########## footer [ end ] ##########</mt:Ignore>

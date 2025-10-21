@@ -1,0 +1,37 @@
+<?php $archive = '<$MTArchiveTitle encode_php="q"$>'; ?>
+<MTSetVars>
+	pagetitle=月別ブログ一覧
+	pagecode=blog
+	imgtitle=ブログ
+	page=5
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section blog">
+			<h3 class="headding"><$MTArchiveTitle$>の記事一覧</h3>
+			<div class="wrap">
+				<div class="left">
+<MTRemoveBlank>
+<MTIf tag="EntriesCount" eq="0">
+					<p class="nopost">こちらの記事は只今準備中です。</p>
+<MTElse>
+<MTPageContents count="$page">
+<MTEntries>
+<$MTInclude module="blog_common"$>
+<$MTPageSeparator$>
+</MTEntries>
+</MTPageContents>
+<$MTVar name="pagebute"$>
+</MTIf>
+</MTRemoveBlank>
+				</div>
+				<div class="right">
+<MTRemoveBlank>
+					<$MTInclude module="blog_calendar"$>
+					<$MTInclude module="blog_archive"$>
+</MTRemoveBlank>
+				</div>
+			</div>
+		</section>
+<$MTInclude module="footer" parent="1"$>

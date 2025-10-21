@@ -1,0 +1,25 @@
+<mt:include name="dialog/header.tmpl">
+
+<script type="text/javascript">
+/* <![CDATA[ */
+var asset_id = <mt:var name="asset_id" />;
+var asset_id_node = window.parent.document.getElementById('image_upload_utility_watermark_asset_id');
+if(asset_id && asset_id_node) {
+    asset_id_node.value = asset_id;
+}
+
+var image = '<img src="<mt:assetThumbnailURL width="128" />" />';
+var node = window.parent.document.getElementById('image_upload_utility_watermark_image');
+if(image && node) {
+    node.innerHTML = image; 
+}
+
+parent.jQuery('#image_upload_utility_watermark_position-field').show();
+parent.jQuery('#image_upload_utility_watermark_opacity-field').show();
+parent.jQuery('#image_upload_utility_watermark_always_use-field').show();
+parent.jQuery.fn.mtDialog.close();
+/* ]]> */
+</script>
+
+<mt:include name="dialog/footer.tmpl">
+

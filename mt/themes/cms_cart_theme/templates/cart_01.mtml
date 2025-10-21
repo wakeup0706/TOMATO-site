@@ -1,0 +1,163 @@
+<MTSetVars>
+	pagekey=cart
+</MTSetVars>
+<$MTInclude module="cart_conf"$>
+<MTVar name="cart_header">
+				<ul class="menu">
+					<li class="on">カートの中身</li>
+					<li>お客様情報<br>お届け先情報入力</li>
+					<li>内容確認</li>
+					<li>お申し込み完了</li>
+				</ul>
+				<!-- .menu -->
+				<h2>現在のカートの中身は以下のとおりです。</h2>
+				<p class="text mgb30">
+					次のステップへ進むには<span>レジに進む</span>をクリックしてください。<br>
+					お買い物を続ける場合は<span>買い物を続ける</span>をクリックしてください。<br>
+					送料は<span>内容確認画面</span>で表示されます。
+				</p>
+
+				<!--/ Error Message /-->
+{if $error_message != NULL}
+				<div id="error-message" class="section">
+					<p>{$error_message|nl2br}</p>
+				</div>
+{/if}
+				<div id="cart">
+					<div class="cart">
+						<ul>
+							<li class="title">  <!-- 見出し -->
+								<p class="product">商品名</p>
+<MTIf name="optionflg" eq="on">
+								<p class="option">オプション</p>
+</MTIf>
+								<p class="price">単価</p>
+								<p class="quantity">数量</p>
+								<p class="subtotal">小計</p>
+							</li>
+							<!-- title -->
+							<li class="form_box">
+{php}$itemcount;{/php}
+{foreach name="loop1" from=$reclst item="datnum" }
+							<form id="change-amount{$smarty.foreach.loop1.iteration}" method="post" name="edtdat" enctype="multipart/form-data" action="cart.php?qp0=idx&qp1=ud">
+							<div class="box">
+								<div class="product"> <!-- 商品名と画像 -->
+									<div class="data">
+{if $datnum.cart_item_opt9 != NULL }
+										<p class="img">
+											<a href="{$datnum.cart_item_opt10}"><img src="{$datnum.cart_item_opt9}" alt="{$datnum.cart_item_name}"></a>
+										</p>
+{/if}
+										<p class="name">
+											<a href="{$datnum.cart_item_opt10}">{$datnum.cart_item_name}</a>
+										</p>
+									</div>
+								</div>
+								<!-- .product -->
+<MTIf name="optionflg" eq="on">
+								<div class="option">  <!-- オプション （例）サイズ等 -->
+									{if $datnum.cart_item_weight != NULL}<dl><dt>重量</dt><dd>{$datnum.cart_item_weight/1000}kg</dd></dl>{/if}
+									{if $datnum.cart_item_opt1 != NULL }<dl><dt>{$cart_item_opt1_label}</dt><dd>{$datnum.cart_item_opt1}</dd></dl>{/if}
+									{if $datnum.cart_item_opt2 != NULL }<dl><dt>{$cart_item_opt2_label}</dt><dd>{$datnum.cart_item_opt2}</dd></dl>{/if}
+									{if $datnum.cart_item_opt3 != NULL }<dl><dt>{$cart_item_opt3_label}</dt><dd>{$datnum.cart_item_opt3}</dd></dl>{/if}
+									{if $datnum.cart_item_opt4 != NULL }<dl><dt>{$cart_item_opt4_label}</dt><dd>{$datnum.cart_item_opt4}</dd></dl>{/if}
+									{if $datnum.cart_item_opt5 != NULL }<dl><dt>{$cart_item_opt5_label}</dt><dd>{$datnum.cart_item_opt5}</dd></dl>{/if}
+									{if $datnum.cart_item_opt6 != NULL }<dl><dt>{$cart_item_opt6_label}</dt><dd>{$datnum.cart_item_opt6}</dd></dl>{/if}
+									{if $datnum.cart_item_opt7 != NULL }<dl><dt>{$cart_item_opt7_label}</dt><dd>{$datnum.cart_item_opt7}</dd></dl>{/if}
+									{if $datnum.cart_item_opt8 != NULL }<dl><dt>{$cart_item_opt8_label}</dt><dd>{$datnum.cart_item_opt8}</dd></dl>{/if}
+									{if $datnum.cart_item_opt30 != NULL }<dl><dt>{$cart_item_opt30_label}</dt><dd>{$datnum.cart_item_opt30}</dd></dl>{/if}
+									<!-- <p class="none">
+										選択されたオプションはありません
+									</p> -->
+								</div>
+</MTIf>
+								<!-- .option -->
+								<div class="price"><!-- 単価 -->
+									<p>{$datnum.cart_item_price|number_format}<span class="space">円</span></p>
+								</div>
+								<!-- .price -->
+								<div class="quantity"><!-- 数量 -->
+									<p class="data">
+{php}
+	$item = $this->get_template_vars(datnum);
+	$ret = intval($item['cart_item_amount']);
+	$itemcount += $ret;
+	$this->assign("itemcount", $itemcount);
+{/php}
+										<input type="text" name="cart_item_amount" value="{$datnum.cart_item_amount}" class="mini">
+									</p>
+									<p class="change">
+										<input type="button" value="変更" onClick="sendFormPost('change-amount{$smarty.foreach.loop1.iteration}')">
+									</p>
+								</div>
+								<!-- .quantity -->
+								<div class="subtotal"> <!-- 小計 -->
+									<p class="data">
+										{$datnum.cart_item_price_sum|number_format}<span class="space">円</span>
+									</p>
+									<p class="delete">
+										<input type="button" value="削除" title="この商品を削除" onClick="location.href='cart.php?qp0=idx&qp1=dl&qp2={$smarty.foreach.loop1.iteration}'">
+										<input type="hidden" name="cart_item_num" value="{$smarty.foreach.loop1.iteration}" />
+									</p>
+								</div>
+								<!-- .subtotal -->
+							</div>
+							<!-- .box -->
+							</form>
+{/foreach}
+							</li>
+							<!-- .form_box -->
+{if $reclst==NULL}
+							 <li class="box">
+								<div class="noitem">カートの中には<span class="dib">何も入っていません。</span></div>
+							</li>
+{/if}
+						</ul>
+					</div>
+					<!-- .cart -->
+
+					<div class="total">
+						<dl>
+							<dt>点数</dt>
+							<dd>{$itemcount}</dd>
+						</dl>
+{if $slip_weight != NULL}
+						<dl>
+							<dt>総重量</dt>
+							<dd>{$slip_weight/1000}kg</dd>
+						</dl>
+{/if}
+						<dl class="last">
+							<dt>商品小計<span class="tax">（+消費税）</span></dt>
+							<dd>{$slip_subtotal|number_format}<span class="space">円</span><span class="tax">（ + {if $slip_tax == 0}内税{else}{$slip_tax|number_format}<span class="space">円</span>{/if}）</span></dd>
+						</dl>
+					</div>
+
+{if $free_delivery_price}
+					<div class="postage">
+						<p>
+							お買上総額{$free_delivery_price|number_format}円以上で<span class="dib">送料無料となります。</span><br>
+							{if $free_delivery_price >= $slip_payment}
+							<span class="red">あと「{$free_delivery_price-$slip_payment|number_format}円」で送料無料</span>です！
+							{/if}
+						</p>
+					</div>
+{/if}
+
+					<div class="link_btn">
+						<div class="left">
+							<input type="button" value="トップページに戻る" class="back_top" onClick="location.href='<MTVar name="siteurl">'">
+						</div>
+						<div class="right">
+							<input type="button" value="買い物を続ける" class="prev" onClick="javascript:history.back();">
+{if $reclst!=NULL && $error_message==NULL}
+							<input type="button" value="レジに進む" class="next" onClick="location.href='cart.php?qp0=reg'">
+{/if}
+						</div>
+					</div>
+					<!-- .link_btn -->
+
+				</div>
+				<!-- #cart -->
+
+<MTVar name="cart_footer">

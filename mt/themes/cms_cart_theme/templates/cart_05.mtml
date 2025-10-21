@@ -1,0 +1,45 @@
+<MTSetVars>
+pagekey=error
+</MTSetVars>
+<$MTInclude module="cart_conf"$>
+<MTVar name="cart_header">
+				<ul class="menu">
+					<li>カートの中身</li>
+					<li>お客様情報<br>お届け先情報入力</li>
+					<li>内容確認</li>
+					<li>お申し込み完了</li>
+				</ul>
+<!--/ Contents /-->
+				<!-- Error: {$error_message} -->
+				<div class="error">
+
+{if $error_id == NULL}
+					<h2 class="attention">エラーが発生しました。</h2>
+					<p class="text mgb30">カートの動作中にエラーが発生しました。<br />
+					お手数ではございますが、もう一度ご購入手続きをお願い致します。</p>
+
+<MTIgnore><!-- 商品グループを使用している場合はここも確認 --></MTIgnore>
+{elseif $error_id == 'different_group_id'}
+					<h2 class="attention">申し訳ありません。この商品はカートへ追加できません。</h2>
+					<p class="text mgb30">現在カートに入っている商品と、ご選択いただいた商品は発送方法が異なるため同時にご購入いただけません。<br />
+					この商品を追加する場合は、一度、カート内の商品を削除してから、追加を行って下さい。</p>
+					<p class="text mgb30"><input type="button" value="カートの中身を確認する" onClick="location.href='cart.php?qp0=idx&qp1=v'" /></p>
+
+{elseif $error_id == 'illegal_item_dat'}
+					<h2 class="attention">申し訳ありません。この商品はカートへ追加できません。</h2>
+					<p class="text mgb30">追加商品データ、または商品データファイルが不正です。</p>
+
+{elseif $error_id == 'soldout'}
+					<h2 class="attention">申し訳ありません。この商品はカートへ追加できません。</h2>
+					<p class="text mgb30">追加商品は在庫がありません。</p>
+					<p class="text mgb30">{$error_message}</p>
+
+{elseif $error_id == 'weight'}
+					<h2 class="attention">申し訳ありません。この商品はカートへ追加できません。</h2>
+					<p class="text mgb30">追加商品は一度にお買い上げいただける重量制限を超えております。</p>
+					<p class="text mgb30">{$error_message}</p>
+{/if}
+
+					<p class="link_btn"><input type="button" value="トップページに戻る" class="back_top" onClick="location.href='<MTVar name="siteurl">'"></p>
+				</div>
+<MTVar name="cart_footer">

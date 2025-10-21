@@ -1,0 +1,19 @@
+@charset 'UTF-8';
+
+.section{
+	max-width: 1140px;
+}
+.news .box {
+	max-width: 1000px;
+	margin: 0 auto;
+}
+.news .date {
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.news .button {
+	margin-top: 50px;
+	text-align: left;
+}
+

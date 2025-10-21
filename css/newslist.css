@@ -1,0 +1,49 @@
+@charset 'UTF-8';
+
+/* news
+------------------------------*/
+.newslist{
+	max-width: 1030px;
+}
+
+.news-box {
+	margin-bottom: 50px;
+}
+.news-box .news+.news {
+	margin-top:30px
+}
+.news-box .news .image {
+	width: 160px;
+	margin-right: 40px;
+}
+.news-box .box{
+	background: url('../image/icon_bottom01.jpg') bottom left repeat-x;
+}
+.news-box .date{
+	line-height: 1;
+	padding-left: 19px;
+	background: url('../image/icon03.png') left 2px no-repeat;
+	margin-bottom: 2px;
+	color: #A0A0A0;
+}
+.news-box h4 {
+	line-height: 1.8;
+}
+.news-box h4 a {
+	font-weight: bold;
+	text-decoration: none;
+}
+.news-box h4 a:hover {
+	text-decoration: underline;
+}
+.news-box .comment{
+	margin-top: 5px;
+	line-height: 2;
+}
+.index-news .button{
+	text-align: right;
+	line-height: 1;
+}
+.page {
+	margin-top: 50px;
+}

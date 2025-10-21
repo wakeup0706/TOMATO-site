@@ -1,0 +1,40 @@
+---
+label: 新着情報のテーマ
+name: 新着情報のテーマ
+id: news_tempset
+version: 1.0.0
+author_link: ''
+class: blog
+description: ''
+elements:
+  template_set:
+    component: ~
+    importer: template_set
+    data:
+      base_path: templates
+      label: 'exported_template set'
+      templates:
+        index:
+          sitemap:
+            label: 'sitemap'
+            outfile: './sitemap.xml'
+            rebuild_me: 1
+          index:
+            label: トップページ
+            outfile: '../index.php'
+            rebuild_me: 1
+          news:
+            label: 新着情報一覧
+            outfile: './index.php'
+            rebuild_me: 1
+        individual:
+          news_detail:
+            label: 新着情報詳細
+            mappings:
+              individual:
+                archive_type: Individual
+                file_template: '<MTIf tag="EntryBody">%y%m/news_%f</MTIf>'
+                preferred: 1
+        module:
+          news_common:
+            label: news_common

@@ -1,0 +1,25 @@
+				<section class="news<MTIf tag="image01"> imgleft</MTIf>">
+<MTIf tag="image01">
+					<div class="image">
+						<div class="square">
+<MTImage01Asset>
+<MTSetVarBlock name="news_image"><img src="<$MTAssetThumbnailURLLimitSize width="148" height="148"$>" alt=""></MTSetVarBlock>
+<MTIf tag="EntryBody">
+							<a href="<$MTEntryPermalink$>"><$MTVar name="news_image"$></a>
+<MTElse>
+							<span><$MTVar name="news_image"$></span>
+</MTIf>
+</MTImage01Asset>
+						</div>
+					</div>
+</MTIf>
+					<div class="box">
+						<p class="date"><time datetime="<$MTEntryDate format="%Y-%m-%d"$>"><$MTEntryDate format="%Y/%m/%d"$></time></p>
+						<h4><MTIf tag="EntryBody"><a href="<$MTEntryPermalink$>"><$MTEntryTitle encode_html="1"$></a><MTElse><$MTEntryTitle encode_html="1"$></MTIf></h4>
+<MTIf tag="EntryBody">
+						<p class="text">
+							<$MTEntryBody remove_html="1" regex_replace="/(\s)|(&.+?;)/g","" trim_to="100+..."$>
+						</p>
+</MTIf>
+					</div>
+				</section>

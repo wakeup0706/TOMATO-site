@@ -1,0 +1,90 @@
+<MTSetVars>
+surl=<MTBlogParentWebsite><$MTWebsiteURL regex_replace="/\/$/",""$></MTBlogParentWebsite>
+</MTSetVars>
+
+<MTIf tag="itemid">
+<MTIf tag="itemstock">
+<form action="<MTScDir>cart.php?qp0=idx&amp;qp1=ad" enctype="multipart/form-data" id="newdat" name="newdat" method="post">
+<MTIgnore><-- カートページに持ってきたい商品情報がある場合は、ここでhiddenでPOSTする。nameはinit.phpのオプション項目のname。カートページで表示するときは他の記述を参考にsmartyで記述。 --></MTIgnore>
+<input name="cart_item_item_id" value="<MTItemid>" type="hidden">
+<input type="hidden" value="<$MTEntryPermalink$>" name="cart_item_opt10">
+<MTVar name="setAssetId">
+<MTIf name="assetid1">
+<MTAsset id="$assetid1">
+<input type="hidden" value="<$MTAssetThumbnailURL width="50" replace="$surl",".." square="1"$>" name="cart_item_opt9">
+</MTAsset>
+</MTIf>
+
+<ul class="cart-btn">
+<MTIgnore><-- 価格にKeywordsを使っていない場合は編集 --></MTIgnore>
+<MTIf tag="EntryKeywords">
+<li class="price"><$MTEntryKeywords numify="1"$>円</li>
+</MTIf>
+
+<MTIgnore><!-- 在庫管理機能を使用する場合は表示 ※まだ使用禁止 -->
+<li class="quantity">在庫数：<MTItemStockQuantity>点</li>
+<li class="quantity">リアル在庫数：<$MTItemRealStockQuantity$>点</li>
+</MTIgnore>
+
+
+<MTIgnore><-- オプション項目 --></MTIgnore>
+<MTIf tag="itemoptionfield1">
+<li class="vari1">
+<MTItemOptionLabel1>：<MTItemOptionField1>
+</li>
+</MTIf>
+<MTIf tag="itemoptionfield2">
+<li class="vari2">
+<MTItemOptionLabel2>：<MTItemOptionField2>
+</li>
+</MTIf>
+<MTIf tag="itemoptionfield3">
+<li class="vari3">
+<MTItemOptionLabel3>：<MTItemOptionField3>
+</li>
+</MTIf>
+<MTIf tag="itemoptionfield4">
+<li class="vari4">
+<MTItemOptionLabel4>：<MTItemOptionField4>
+</li>
+</MTIf>
+<MTIf tag="itemoptionfield5">
+<li class="vari5">
+<MTItemOptionLabel5>：<MTItemOptionField5>
+</li>
+</MTIf>
+
+<li style="display: none;"><input name="cart_item_amount" value="1" type="hidden"></li>
+<MTIgnore>
+<!-- 購入数量のセレクトボックスを付ける場合はここを表示 -->
+<li class="amount">
+購入数量：<select name="cart_item_amount">
+<option value="1" selected="selected">1</option>
+<?php for ($i=2; $i<=10; $i++) : ?>
+<option value="<?php echo $i ?>"><?php echo $i ?></option>
+<?php endfor; ?>
+</select>
+</li>
+</MTIgnore>
+
+<MTIf tag="EntryKeywords">
+<li class="submit"><input type="image" alt="カートに入れる" src="/image/cartbtn_off.jpg" style="position: static;"></li>
+<MTElse>
+<li class="nostock">価格が設定されていません。</li>
+</MTIf>
+
+</ul>
+</form>
+
+<MTElse>
+<MTIgnore><-- 在庫無しにしたときのメッセージ --></MTIgnore>
+<p class="nostock"><MTItemStockMessage></p>
+</MTIf>
+<MTElse>
+<p>商品番号が入力されていません。</p>
+</MTIf>
+
+<ul class="cart-option">
+<li class="guide"><a href="/guide.php"><img src="/image/guide_off.jpg" alt="ショッピングガイド"></a></li>
+<li class="view"><input type="image" alt="カートを見る" src="/image/cartview_off.jpg" onclick="location.href='<MTScDir>cart.php?qp0=idx&amp;qp1=v'" style="position: static;"></li>
+</ul>

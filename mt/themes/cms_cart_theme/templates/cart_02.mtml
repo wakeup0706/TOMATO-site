@@ -1,0 +1,321 @@
+<MTSetVars>
+pagekey=regi
+</MTSetVars>
+<$MTInclude module="cart_conf"$>
+<MTVar name="cart_header">
+				<ul class="menu">
+					<li><a href="cart.php?qp0=idx&qp1=v">カートの中身</a></li>
+					<li class="on">お客様情報<br>お届け先情報入力</li>
+					<li>内容確認</li>
+					<li>お申し込み完了</li>
+				</ul>
+
+				<form id="check-order" method="post" name="newdat" enctype="multipart/form-data" action="cart.php?qp0=reg&qp1=nc">
+
+					<h2>お客様の情報とお届け先を入力してください。</h2>
+					<p class="text mgb30">
+						入力後、<span>内容確認へ</span>をクリックしてください。
+					</p>
+
+{if $error_message != NULL}
+					<!--/ Error Message /-->
+					<h2>入力エラーがあります。</h2>
+					<p>入力内容を訂正し、「内容確認へ」をクリックしてください。</p>
+					<div id="error-message" class="section">
+						<p>{$error_message|nl2br}</p>
+					</div>
+{/if}
+
+<!--/ User Infomation /-->
+					<h3>お客様（ご注文者様）情報</h3>
+
+				<div id="datebox">
+					<div class="box">
+						<table class="form">
+							<tr>
+								<th>お名前<span class="req">必須</span></th>
+								<td><input type="text" name="slip_user_name" value="{$slip_user_name}" class="middle form-normal"></td>
+							</tr>
+							<tr>
+								<th>フリガナ<span class="req">必須</span></th>
+								<td><input type="text" name="slip_user_name_kana" value="{$slip_user_name_kana}" class="middle form-normal"></td>
+							</tr>
+							<tr>
+								<th>住所<span class="req">必須</span></th>
+								<td class="address">
+									<span class="red">〒</span> <input type="text" name="slip_user_post" value="{$slip_user_post}" class="zipcode short" onkeyup="AjaxZip3.zip2addr(this,'','slip_user_prefecture','slip_user_city');"><br>
+									<label for="prefectures01" class="prefectures">
+										<select name="slip_user_prefecture" class="middle address prefectures" id="prefectures01">
+											<option value="" class="first">都道府県を選択してください</option>
+											{if $slip_user_prefecture != NULL}<option value="{$slip_user_prefecture}" selected="selected">{$slip_user_prefecture|pref_id2str}</option>{/if}
+											<option value="1">北海道</option>
+											<option value="2">青森県</option>
+											<option value="3">岩手県</option>
+											<option value="4">宮城県</option>
+											<option value="5">秋田県</option>
+											<option value="6">山形県</option>
+											<option value="7">福島県</option>
+											<option value="8">栃木県</option>
+											<option value="9">群馬県</option>
+											<option value="10">茨城県</option>
+											<option value="11">埼玉県</option>
+											<option value="12">千葉県</option>
+											<option value="13">東京都</option>
+											<option value="14">神奈川県</option>
+											<option value="15">山梨県</option>
+											<option value="16">長野県</option>
+											<option value="17">新潟県</option>
+											<option value="18">富山県</option>
+											<option value="19">石川県</option>
+											<option value="20">福井県</option>
+											<option value="21">静岡県</option>
+											<option value="22">岐阜県</option>
+											<option value="23">愛知県</option>
+											<option value="24">三重県</option>
+											<option value="25">滋賀県</option>
+											<option value="26">京都府</option>
+											<option value="27">大阪府</option>
+											<option value="28">兵庫県</option>
+											<option value="29">奈良県</option>
+											<option value="30">和歌山県</option>
+											<option value="31">鳥取県</option>
+											<option value="32">島根県</option>
+											<option value="33">岡山県</option>
+											<option value="34">広島県</option>
+											<option value="35">山口県</option>
+											<option value="36">徳島県</option>
+											<option value="37">香川県</option>
+											<option value="38">愛媛県</option>
+											<option value="39">高知県</option>
+											<option value="40">福岡県</option>
+											<option value="41">佐賀県</option>
+											<option value="42">長崎県</option>
+											<option value="43">熊本県</option>
+											<option value="44">大分県</option>
+											<option value="45">宮崎県</option>
+											<option value="46">鹿児島県</option>
+											<option value="47">沖縄県</option>
+										</select>
+									</label><br>
+									<span class="txt">市区町村</span><br>
+									<input type="text" name="slip_user_city" value="{$slip_user_city}" class="middle form-normal"><br>
+									<span class="txt">番地／ビル・マンション名等</span><br>
+									<input type="text" name="slip_user_address1" value="{$slip_user_address1}" class="long form-normal">
+								</td>
+							</tr>
+							<tr>
+								<th>電話番号<span class="req">必須</span></th>
+								<td><input type="text" name="slip_user_tel" value="{$slip_user_tel}" class="middle form-normal"></td>
+							</tr>
+							<tr>
+								<th>FAX番号</th>
+								<td><input type="text" name="slip_user_fax" value="{$slip_user_fax}" class="middle form-normal"></td>
+							</tr>
+							<tr>
+								<th>E-mail<span class="req">必須</span></th>
+								<td><input type="text" name="slip_user_mail" value="{$slip_user_mail}" class="long form-normal"></td>
+							</tr>
+						</table>
+
+
+						<h3>お支払い方法・配送日時指定</h3>
+
+						<table summary="PaymentAndDelivery" class="form">
+							<tr>
+								<th>お支払い方法<span class="req">必須</span></th>
+								<td class="payment">
+									<div class="btn">
+										<input type="radio" id="paymentway-1" name="slip_payment_way" value="1"{if $slip_payment_way == "1"} checked="checked"{/if}><label for="paymentway-1"> 銀行振込 </label>
+										<input type="radio" id="paymentway-2" name="slip_payment_way" value="2"{if $slip_payment_way == "2"} checked="checked"{/if}><label for="paymentway-2"> 郵便振替 </label>
+
+<MTIgnore><!-- 代引きの購入金額別送料の分岐 ※デフォルトでは、佐川の代引き手数料を参考に設定しています。 --></MTIgnore>
+										<!-- 購入額小計が1万円以下の場合 -->
+										{if $slip_subtotal <= 10000}
+										<input type="radio" id="paymentway-3" name="slip_payment_way" value="3"{if $slip_payment_way == "3"} checked="checked"{/if}><label for="paymentway-3"> 代金引換 </label>
+										<!-- 購入額小計が3万円以下の場合 -->
+										{elseif $slip_subtotal > 10000 && $slip_subtotal <= 30000}
+										<input type="radio" id="paymentway-6" name="slip_payment_way" value="6"{if $slip_payment_way == "6"} checked="checked"{/if}><label for="paymentway-6"> 代金引換 </label>
+										<!-- 購入額小計が10万円以下の場合 -->
+										{elseif $slip_subtotal > 30000 && $slip_subtotal <= 100000}
+										<input type="radio" id="paymentway-7" name="slip_payment_way" value="7"{if $slip_payment_way == "7"} checked="checked"{/if}><label for="paymentway-7"> 代金引換 </label>
+										<!-- 購入額小計が30万円以下の場合 -->
+										{elseif $slip_subtotal > 100000 && $slip_subtotal <= 300000}
+										<input type="radio" id="paymentway-8" name="slip_payment_way" value="8"{if $slip_payment_way == "8"} checked="checked"{/if}><label for="paymentway-8"> 代金引換 </label>
+										<!-- 購入額小計が50万円以下の場合 -->
+										{elseif $slip_subtotal >300000 && $slip_subtotal <= 500000}
+										<input type="radio" id="paymentway-9" name="slip_payment_way" value="9"{if $slip_payment_way == "9"} checked="checked"{/if}><label for="paymentway-9"> 代金引換 </label>
+										<!-- 購入額小計が100万円以下の場合 -->
+										{elseif $slip_subtotal >500000 && $slip_subtotal <= 1000000}
+										<input type="radio" id="paymentway-10" name="slip_payment_way" value="10"{if $slip_payment_way == "10"} checked="checked"{/if}><label for="paymentway-10"> 代金引換 </label>
+										<!-- 上記以外の場合（購入額小計が100万円を超える場合） -->
+										{else}
+										<input type="radio" id="paymentway-11" name="slip_payment_way" value="11"{if $slip_payment_way == "11"} checked="checked"{/if}><label for="paymentway-11"> 代金引換 </label>
+										{/if}
+
+										<input type="radio" id="paymentway-4" name="slip_payment_way" value="4"{if $slip_payment_way == "4"} checked="checked"{/if}><label for="paymentway-4"> クレジットカード </label>
+
+										<input type="radio" id="paymentway-5" name="slip_payment_way" value="5"{if $slip_payment_way == "5"} checked="checked"{/if}><label for="paymentway-5"> PayPal </label>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<th>配送希望日時</th>
+								<td class="time">
+									<input type="text" name="slip_delivery_opt2" value="{$slip_delivery_opt2}" class="middle form-normal" id="datepicker"><span> クリックでカレンダー表示 </span><br>
+									<input id="tsuki" type="hidden" name="slip_delivery_date_mon" value="{$slip_delivery_date_mon}">
+									<input id="nichi" type="hidden" name="slip_delivery_date_day" value="{$slip_delivery_date_day}">
+									<div class="btn">
+										<input type="radio" id="delivery-time-1" name="slip_delivery_time_category" value="0" {if $slip_delivery_time_category == 0}checked="checked"{/if}><label for="delivery-time-1"> 指定なし </label>
+										<input type="radio" id="delivery-time-2" name="slip_delivery_time_category" value="1" {if $slip_delivery_time_category == 1}checked="checked"{/if}><label for="delivery-time-2"> 午前 </label>
+										<input type="radio" id="delivery-time-3" name="slip_delivery_time_category" value="2" {if $slip_delivery_time_category == 2}checked="checked"{/if}><label for="delivery-time-3"> 14時-16時 </label>
+										<input type="radio" id="delivery-time-4" name="slip_delivery_time_category" value="3" {if $slip_delivery_time_category == 3}checked="checked"{/if}><label for="delivery-time-4"> 16時-18時 </label><br>
+										<input type="radio" id="delivery-time-5" name="slip_delivery_time_category" value="4" {if $slip_delivery_time_category == 4}checked="checked"{/if}><label for="delivery-time-5"> 18時-20時 </label>
+										<input type="radio" id="delivery-time-6" name="slip_delivery_time_category" value="5" {if $slip_delivery_time_category == 5}checked="checked"{/if}><label for="delivery-time-6"> 19時-21時 </label>
+									</div>
+								</td>
+							</tr>
+						</table>
+
+						</div>
+						<!-- .box -->
+					</div>
+					<!-- .datebox -->
+
+
+					<!--/ Another Address /-->
+					<h3>ご注文者様と別の住所へ送付する</h3>
+
+					<p class="txt mgb10">
+						ご注文者様と別の住所へ送付をご希望の方は、<span class="block">チェックを入れて必要事項をご記入ください。</span>
+					</p>
+<MTIf name="giftflg" eq="on">
+					<p class="txt mgb10">ギフト発送などをご希望の方は、チェックを入れて必要事項をご記入ください。</p>
+</MTIf>
+
+					<p class="check">
+						<input type="checkbox" name="slip_delivery_flg" value="1" id="anotheraddress" {if $slip_delivery_flg == 1}checked{/if}> <label for="anotheraddress">別の住所へ配送する</label>
+					</p>
+
+					<div id="another_add" class="datebox another">
+						<div class="box">
+							<table class="form">
+								<tr>
+									<th>お届け先のお名前<span class="req">必須</span></th>
+									<td><input type="text" name="slip_delivery_name" value="{$slip_delivery_name}" class="middle form-normal"></td>
+								</tr>
+								<tr>
+									<th>お届け先住所<span class="req">必須</span></th>
+									<td class="address">
+										<span class="red">〒</span> <input type="text" name="slip_delivery_post" value="{$slip_delivery_post}" class="zipcode short" onkeyup="AjaxZip3.zip2addr(this,'','slip_delivery_prefecture','slip_delivery_city');"><br>
+										<label for="prefectures02" class="prefectures">
+											<select name="slip_delivery_prefecture" class="middle address" id="prefectures02">
+												<option value="">都道府県を選択してください</option>
+												{if $slip_delivery_prefecture!=NULL}<option value="{$slip_delivery_prefecture}" selected="selected">{$slip_delivery_prefecture|pref_id2str}</option>{/if}
+												<option value="1">北海道</option>
+												<option value="2">青森県</option>
+												<option value="3">岩手県</option>
+												<option value="4">宮城県</option>
+												<option value="5">秋田県</option>
+												<option value="6">山形県</option>
+												<option value="7">福島県</option>
+												<option value="8">栃木県</option>
+												<option value="9">群馬県</option>
+												<option value="10">茨城県</option>
+												<option value="11">埼玉県</option>
+												<option value="12">千葉県</option>
+												<option value="13">東京都</option>
+												<option value="14">神奈川県</option>
+												<option value="15">山梨県</option>
+												<option value="16">長野県</option>
+												<option value="17">新潟県</option>
+												<option value="18">富山県</option>
+												<option value="19">石川県</option>
+												<option value="20">福井県</option>
+												<option value="21">静岡県</option>
+												<option value="22">岐阜県</option>
+												<option value="23">愛知県</option>
+												<option value="24">三重県</option>
+												<option value="25">滋賀県</option>
+												<option value="26">京都府</option>
+												<option value="27">大阪府</option>
+												<option value="28">兵庫県</option>
+												<option value="29">奈良県</option>
+												<option value="30">和歌山県</option>
+												<option value="31">鳥取県</option>
+												<option value="32">島根県</option>
+												<option value="33">岡山県</option>
+												<option value="34">広島県</option>
+												<option value="35">山口県</option>
+												<option value="36">徳島県</option>
+												<option value="37">香川県</option>
+												<option value="38">愛媛県</option>
+												<option value="39">高知県</option>
+												<option value="40">福岡県</option>
+												<option value="41">佐賀県</option>
+												<option value="42">長崎県</option>
+												<option value="43">熊本県</option>
+												<option value="44">大分県</option>
+												<option value="45">宮崎県</option>
+												<option value="46">鹿児島県</option>
+												<option value="47">沖縄県</option>
+											</select>
+										</label><br>
+										<span class="txt">市区町村</span><br>
+										<input type="text" name="slip_delivery_city" value="{$slip_delivery_city}" class="short form-normal"><br>
+										<span class="txt">番地／ビル・マンション名等</span><br>
+										<input type="text" name="slip_delivery_address1" value="{$slip_delivery_address1}" class="long form-normal">
+									</td>
+								</tr>
+								<tr>
+									<th>お届け先電話番号<span class="req">必須</span></th>
+									<td><input type="text" name="slip_delivery_tel" value="{$slip_delivery_tel}" class="middle form-normal"></td>
+								</tr>
+<MTIf name="giftflg" eq="on">
+								<tr>
+									<th>ギフト包装</th>
+									<td class="gift">
+										<input type="radio" id="yes" name="slip_delivery_opt1" value="する" {if $slip_delivery_opt1 == "する"}checked="checked"{/if}><label for="yes"> する </label>
+										<input type="radio" id="no" name="slip_delivery_opt1" value="しない" {if $slip_delivery_opt1 !== "する"}checked="checked"{/if}><label for="no"> しない </label>
+									</td>
+								</tr>
+</MTIf>
+							</table>
+
+						</div>
+						<!-- .box .another -->
+					</div>
+					<!-- .datebox -->
+
+					<!--/ Message /-->
+					<h3>その他</h3>
+					<table summary="Message" class="form">
+						<tr>
+							<th>連絡事項</th>
+							<td><p>ご要望などご自由にご記入ください。</p>
+							<textarea name="slip_memo" class="message" class="form-normal">{$slip_memo}</textarea></td>
+						</tr>
+<MTIgnore>
+{* //for Member Admin System
+{if $login_id != NULL}
+						<tr>
+							<th>会員情報更新</th>
+							<td><p>会員情報を更新する場合はチェックを入れて下さい。</p>
+							<input type="checkbox" name="slip_member_regst_sw" value="1"   {if $slip_member_regst_sw != 0}checked{/if}> 会員情報を更新する</td>
+						</tr>
+{/if}
+*}
+</MTIgnore>
+
+	</table>
+</form>
+<!--/ Contents End /-->
+
+<!--/ Control /-->
+					<div class="link_btn">
+						<div class="right full">
+							<input type="button" value="前の画面に戻る" class="prev" onClick="location.href='cart.php?qp0=idx&qp1=v'">
+							<input type="button" value="内容確認へ" class="next" onClick="sendFormPost('check-order')">
+						</div>
+					</div>
+
+<MTVar name="cart_footer">

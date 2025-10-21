@@ -1,0 +1,27 @@
+					<section class="article">
+						<div class="square"><a href="<$MTEntryPermalink$>">
+<$MTVar name="setAssetId"$>
+<MTIf name="assetid1">
+<MTAsset id="$assetid1">
+							<img src="<$MTAssetThumbnailURLLimitSize width="224" height="224"$>" alt="">
+</MTAsset>
+<MTElse>
+							<img src="/image/noimage224.jpg" alt="">
+</MTIf>
+						</a></div>
+<MTIf tag="EntryTitle">
+						<h4 class="title"><a href="<$MTEntryPermalink$>"><$MTEntryTitle encode_html="1"$></a></h4>
+</MTIf>
+<MTIf tag="itemstock">
+<MTIf tag="EntryKeywords">
+						<p class="price">￥<$MTEntryKeywords numify="1" conv_hz="n"$></p>
+</MTIf>
+<MTElse>
+						<p class="price">※品切れ中</p>
+</MTIf>
+<MTIf tag="textarea01">
+						<p class="text">
+							<$MTTextarea01 remove_html="1" trim_to="30+…"$>
+						</p>
+</MTIf>
+					</section>

@@ -1,0 +1,12 @@
+<mt:if name="image_upload_utility_has_extra">
+
+<mtapp:setting
+    id="image_upload_utility_enable_pdf_thumbnail"
+    label="<__trans phrase="PDF thumbnail" />">
+    <input type="checkbox" name="image_upload_utility_enable_pdf_thumbnail" id="image_upload_utility_enable_pdf_thumbnail" value="1"<mt:if name="image_upload_utility_enable_pdf_thumbnail"> checked="checked"</mt:if> />
+    <label for="image_upload_utility_enable_pdf_thumbnail"><__trans phrase="Use the first page of PDF file as the thumbnail image." /></label>
+    <div class="hint"><__trans phrase="ImageMagick is required as the image driver in order to use the PDF thumbnail." /></div>
+</mtapp:setting>
+
+</mt:if>
+

@@ -1,0 +1,119 @@
+<MTIgnore><!-- カートページに必要な各種情報や設定をします --></MTIgnore>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<MTIgnore><!--
+カートページに必要な各種情報や設定をします
+
+※※※オプション項目の表示/非表示について※※※
+オプション・重量を使用するとき、optionflgの値をonにしてください
+
+※※※ギフト包装の表示/非表示について※※※
+ギフト包装を使用するとき、giftflgの値をonにしてください
+
+※※※レスポンシブについて※※※
+レスポンシブ化するときは、respondflgの値をonにしてください
+--></MTIgnore>
+<MTSetVars>
+optionflg=off
+giftflg=off
+respondflg=off
+</MTSetVars>
+
+<MTIgnore>購入完了ページ、エラーページに表示するお問い合わせ先</MTIgnore>
+
+<MTSetVarBlock name="shopinfo">
+<ul class="shopinfo">
+	<li class="name">＜お問い合わせ先＞</li>
+	<li><$MTVar name="sign_field"></li>
+</ul>
+</MTSetVarBlock>
+
+<MTIgnore>自動返信メール（エンドユーザ）に表示するお問い合わせ先
+メールの内容になるので、アドレスのエンコード不要</MTIgnore>
+<MTSetVarBlock name="shopinfo_mail">
+<MTRemoveBlank>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<$MTVar name="sign_field" remove_html="1"$>
+----------------------------------------------------------------
+お預かりした個人情報はお問い合せ対応の目的でのみ利用いたします。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</MTRemoveBlank>
+</MTSetVarBlock>
+
+
+<MTIgnore><!-- 以下ページ共通部分　※基本編集不要 --></MTIgnore>
+<MTIgnore><!-- 各ページタイトルとか --></MTIgnore>
+<MTIf name="pagekey" eq="cart">
+<MTSetVars>
+cart_title=ショッピングカート｜カートの中身
+</MTSetVars>
+<MTElseIf name="pagekey" eq="error">
+<MTSetVars>
+cart_title=ショッピングカート｜システムエラー
+</MTSetVars>
+<MTElseIf name="pagekey" eq="regi">
+<MTSetVars>
+cart_title=ショッピングカート｜お客様情報・お届け先情報の入力
+</MTSetVars>
+<MTElseIf name="pagekey" eq="regi_conf">
+<MTSetVars>
+cart_title=ショッピングカート｜入力内容の確認
+</MTSetVars>
+<MTElseIf name="pagekey" eq="regi_comp">
+<MTSetVars>
+cart_title=ショッピングカート｜購入手続完了
+</MTSetVars>
+</MTIf>
+
+<MTIgnore><!-- ヘッダーー共通部分 --></MTIgnore>
+<MTSetVarTemplate name="cart_header">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<MTIf name="respondflg" eq="off">
+	<meta name="viewport" content="width=1080, maximum-scale=1.0, user-scalable=yes" />
+<MTElse>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+</MTIf>
+	<meta name="format-detection" content="telephone=no">
+	<title><MTVar name="cart_title"></title>
+	<link href="./common/images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+	<link href="./common/css/style.css" rel="stylesheet" type="text/css">
+<MTIf name="respondflg" eq="on">
+	<link href="./common/css/respond.css" rel="stylesheet" type="text/css">
+</MTIf>
+<mt:if name="pagekey" eq="regi">
+	<link type="text/css" href="./common/css/custom-theme/jquery-ui-1.8.13.custom.css" rel="stylesheet">
+</mt:if>
+	<script type="text/javascript" src="./common/js/script.js"></script>
+</head>
+<body>
+<div id="wrap">
+	<header id="header" class="section">
+		<h1><img src="../image/logo.png" alt="<$MTVar name="corpname"$>"></h1>
+	</header>
+	<section>
+		<div class="main">
+			<div class="content">
+</MTSetVarTemplate>
+
+<MTIgnore><!-- フッター共通部分 --></MTIgnore>
+<MTSetVarTemplate name="cart_footer">
+			</div>
+			<!-- .content -->
+		</div>
+		<!-- .main -->
+	</section>
+
+	<footer class="footer">
+		<p class="copyright">&copy; <$MTVar name="corpname"$> All Right Reserved.</p>
+	</footer>
+</div>
+<script type="text/javascript" src="./common/js/jquery-2.2.4.min.js"></script>
+<script type="text/javascript" src="./common/js/function.js"></script>
+<script type="text/javascript" src="./common/js/jquery-ui-1.12.1.min.js"></script>
+<script src="https://ajaxzip3.github.io/ajaxzip3.js" charset="UTF-8"></script>
+</body>
+</html>
+</MTSetVarTemplate>

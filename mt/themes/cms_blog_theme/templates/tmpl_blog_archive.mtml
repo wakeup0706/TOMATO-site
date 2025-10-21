@@ -1,0 +1,18 @@
+					<p class="title"><img src="/image/blog_archive.jpg" alt="アーカイブ"></p>
+					<ul class="archive">
+<MTIfArchiveTypeEnabled Type="Monthly">
+<MTArchivelist Type="Monthly" lastn="12">
+						<li<?php if($archive == '<$MTArchiveTitle encode_php="q"$>'){echo ' class="on"';} ?>><a href="<$MTArchiveLink$>"><$MTArchiveTitle$>（<$MTEntriesCount$>）</a></li>
+</MTArchivelist>
+</MTIfArchiveTypeEnabled>
+					</ul>
+
+					<p class="title"><img src="/image/blog_latest.jpg" alt="最新記事"></p>
+					<ul class="news">
+<MTEntries lastn="6">
+						<li>
+                            <a href="<$MTEntryPermalink$>"><$MTEntryTitle encode_html="1"$></a><br>
+                            （<$MTEntryDate format="%Y/%m/%d"$>）
+                        </li>
+</MTEntries>
+					</ul>

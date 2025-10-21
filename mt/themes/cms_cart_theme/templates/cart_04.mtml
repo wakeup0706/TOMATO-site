@@ -1,0 +1,158 @@
+<MTSetVars>
+	pagekey=regi_comp
+</MTSetVars>
+<$MTInclude module="cart_conf"$>
+<MTVar name="cart_header">
+
+				<ul class="menu">
+					<li>カートの中身</li>
+					<li>お客様情報<br>お届け先情報入力</li>
+					<li>内容確認</li>
+					<li class="on">お申し込み完了</li>
+				</ul>
+
+				<h2>お買い上げいただき、ありがとうございました。</h2>
+
+				<p class="thanks text mgb30">
+					この度はご注文いただき、ありがとうございました。<br>
+					今回のご注文番号は<span>【{$slip_id}】</span>です。<br>
+					ご注文者様メールアドレスへ、今回のご注文控えをお送りしていますのでご確認ください。<br>
+					なお、ご選択いただきましたお支払い方法による弊社入金確認をもって受注完了となりますのでご了承願います。
+				</p>
+
+				<!-- 支払方法 -->
+{if $slip_payment_way == '1' || $slip_payment_way == '2'}
+<!-- 銀行振込 -->
+				<h3>お客様がご選択されたお支払い方法は<span>「{$slip_payment_way_Str}」</span>です。</h3>
+				<p class="text mgb30">お送りいたしましたご購入控えの中にお振り込み口座等を記載しておりますのでご確認ください。</p>
+
+{elseif $slip_payment_way == '3' || $slip_payment_way == '6' || $slip_payment_way == '7' || $slip_payment_way == '8' || $slip_payment_way == '9' || $slip_payment_way == '10' || $slip_payment_way == '11'}
+<!-- 代金引換 -->
+				<h3>お客様がご選択されたお支払い方法は<span>「{$slip_payment_way_Str}」</span>です。</h3>
+				<p class="text mgb30">商品のお届け時に、配達員へ商品代金をお支払いください。</p>
+
+{elseif $slip_payment_way == '4'}
+<MTIgnore><!-- クレジットカード決済 -->
+				<h3>お客様がご選択されたお支払い方法は<span>「{$slip_payment_way_Str}」</span>です。</h3>
+				<p class="text mgb30">以下の<span>クレジットカード決済へ</span>をクリックし、カード決済をお願いいたします。<br>
+				なお、ご入力いただくカード番号等はSSL通信により暗号化され、安全にご利用いただけますのでご安心ください。</p>
+
+<MTIgnore><!-- クレジットの設定をするときは決済ページへPOSTする情報を適宜追加、編集する --></MTIgnore>
+				<div class="link_btn last">
+					<form class="external" method="post" action="#">
+						<input type="hidden" name="order-number" value="{$slip_id}">
+						<input type="hidden" name="order-user_name" value="{$slip_user_name}">
+						<input type="hidden" name="order-user_tel" value="{$slip_user_tel}">
+						<input type="hidden" name="order-payment" value="{$slip_payment}">
+						<input type="submit" value="クレジットカード決済へ">
+					</form>
+				</div>
+</MTIgnore>
+
+<MTIgnore><!-- クロネコヤマトの場合 --></MTIgnore>
+				<h3>お客様がご選択されたお支払い方法は<span>「{$slip_payment_way_Str}」</span>です。</h3>
+				<p class="text mgb30">
+					クロネコヤマト(クレジット決済・コンビニ決済)でのお支払いとなります。<br>
+					以下の<span>お支払手続きへ</span>をクリックし、カード決済をお願いいたします。<br>
+					なお、ご入力いただくカード番号等はSSL通信により暗号化され、安全にご利用いただけますのでご安心ください。
+				</p>
+
+{php}
+	$trs_map="V_W02";
+	$trader_code="904133301";
+	$today = date("YmdHis");
+	$today_rep = date("YmdHis");
+	$price = $this->get_template_vars('slip_payment');
+	$user_name = $this->get_template_vars('slip_user_name');
+	$user_name_kana = $this->get_template_vars('slip_user_name_kana');
+	$user_email=$this->get_template_vars('slip_user_mail');
+	$user_tel=$this->get_template_vars('slip_user_tel');
+	$ret="";
+	// debugできます。　print_r($this->get_template_vars());
+{/php}
+<MTIgnore>
+	デバッグ用
+	TRS_MAP|{php}print $trs_map;{/php}<br />
+	trader_code|{php}print $trader_code;{/php}<br />
+	order_no|{php}print $today;{/php}<br />
+	goods_name|案件名：商品<br />
+	settle_price|{php}print floor($price); {/php}<br />
+	buyer_name_kanji|{php}print $user_name;{/php}<br />
+	buyer_tel|{php}print $user_tel;{/php}<br />
+	buyer_email|{php}print $user_email;{/php}<br />
+	buyer_name_kana|{php}print $user_name_kana;{/php}<br />
+</MTIgnore>
+
+	<div class="link_btn last">
+		<form name="UserForm" action="https://payment.kuronekoyamato.co.jp/webcollect/settleSelectAction.gw" method="post" accept-charset="SHIFT-JIS">
+			<input type="hidden" name="TRS_MAP" value="{php}print $trs_map;{/php}">
+			<input type="hidden" name="trader_code" value="{php}print $trader_code;{/php}">
+			<input type="hidden" name="order_no" value="{php}print $today;{/php}">
+			<input type="hidden" name="goods_name" value="<$MTVar name="corpname"$>：ご購入商品">
+			<input type="hidden" name="settle_price" value="{php}print floor($price); {/php}">
+			<input type="hidden" name="buyer_name_kanji" value="{php}print $user_name;{/php}">
+			<input type="hidden" name="buyer_tel" value="{php}print $user_tel;{/php}">
+			<input type="hidden" name="buyer_email" value="{php}print $user_email;{/php}">
+			<input type="hidden" name="buyer_name_kana" value="{php}print $user_name_kana;{/php}">
+<MTIgnore>
+			<input type="hidden" name="return_url" value="{php}print $ret;{/php}">
+</MTIgnore>
+<MTIgnore><!-- クレジットカードオプションのみ必須とのこと？ -->
+			<input type="hidden" name="option_service_code" value="">
+			<input type="hidden" name="member_id" value="">
+			<input type="hidden" name="authenticati_key" value="">
+			<input type="hidden" name="scheduled_shipping_date" value="">
+			<input type="hidden" name="check_sum" value="">
+</MTIgnore>
+
+			<input type="button" value="お支払手続きへ" onclick="org=document.charset;
+			document.charset='shift_jis';
+			document.UserForm.submit();document.charset=org;">
+		</form>
+	</div>
+
+
+{elseif $slip_payment_way == '5'}
+	<!--/ PaymentWay for 5 /-->
+
+<MTIgnore><!-- Paypalの場合 --></MTIgnore>
+	<h3>お客様がご選択されたお支払い方法は<span>「{$slip_payment_way_Str}」</span>です。</h3>
+	<p class="text mgb30">
+		以下の<span>Paypalカード決済</span>をクリックし、カード決済をお願いいたします。<br>
+		なお、ご入力いただくカード番号等はSSL通信により暗号化され、安全にご利用いただけますのでご安心ください。
+	</p>
+
+	<div class="link_btn last">
+		<!-- 本番用コード <form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+			<input type="hidden" name="business" value="本番用PayPalアカウントのEmailアドレス"> -->
+
+		<!-- Sandbox用コード -->
+		<!-- <form action="https://www.sandbox.paypal.com/j1/cgi-bin/webscr" method="post" class="external">
+			<input type="hidden" name="business" value="Sandbox用テストビジネスアカウンのトEmailアドレス"> -->
+
+		<!-- 以下共通 -->
+			<input type="hidden" name="cmd" value="_xclick">
+			<input type="hidden" name="item_name" value="<$MTVar name="corpname"$>：ご購入商品">
+			<input type="hidden" name="currency_code" value="JPY">
+			<input type="hidden" name="amount" value="{$slip_payment}">
+			<input type="hidden" name="zip" value="{$slip_user_post}">
+			<input type="hidden" name="state" value="{$slip_user_prefecture|pref_id2str}">
+			<input type="hidden" name="city" value="{$slip_user_city}">
+			<input type="hidden" name="address1" value="{$slip_user_address1}">
+			<input type="hidden" name="email" value="{$slip_user_mail}">
+			<input type="hidden" name="lc" value="JP">
+			<input type="submit" value="Paypalカード決済へ">
+		</form>
+	</div>
+
+{/if}
+
+<MTVar name="shopinfo">
+<div class="link_btn">
+	<div class="left">
+		<input type="button" value="トップページに戻る" class="back_top" onClick="location.href='<$MTVar name="siteurl"$>'">
+	</div>
+</div>
+<!-- .link_btn -->
+
+<MTVar name="cart_footer">

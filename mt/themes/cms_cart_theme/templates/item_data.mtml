@@ -1,0 +1,14 @@
+<MTEntries lastn="999"><MTIfNonEmpty tag="itemid"><MTItemID>|<$MTEntryTitle$>|<MTEntryKeywords conv_hz="a" regex_replace="/[^0-9]/g","">|<MTItemGroupID>|<MTItemStockQuantity>|<MTItemWeight></MTIfNonEmpty>
+</MTEntries>
+
+
+<MTIgnore>
+<!-- 【item.datファイルについて】 -->
+item.datファイルは
+商品ID|商品名|価格|商品グループ|在庫数|商品重量
+の形でファイルが生成されていれば別のタグに置き換えられていてもよい。
+上記の<$MTEntryTitle$>にはもともと<MTItemName>というSC用のカスタムフィールドの値が当てられており、
+投稿時に2箇所商品名を入れる手間を無くすため。<$MTEntryTitle$>に置き換えている。
+よって、もし金額の入力フィールドをEntryKeywordsにしていたなら。
+同様にSC用のカスタムフィールドの値<MTItemPrice>は<$MTEntryKeywords$>に置き換えることも出来る。
+</MTIgnore>

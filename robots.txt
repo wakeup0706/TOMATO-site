@@ -1,0 +1,6 @@
+sitemap: https://www.sugaya-tomato.com/sitemap.xml
+sitemap: https://www.sugaya-tomato.com/news/sitemap.xml
+
+User-agent: *
+Disallow: /mttpl/
+Disallow: /mt/

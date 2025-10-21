@@ -1,0 +1,102 @@
+@charset "UTF-8";
+/* ========================================
+
+  CSS Information
+
+  File name:   SortableEntries.css
+  Summary:     
+  Created:     2009-11-27
+  Last update: 2009-11-27 by Tomohiro Okuwaki
+  Author:      Tomohiro Okuwaki
+  Copyright:   (c) 2009 Tomohiro Okuwaki
+
+======================================== */
+
+/* 2カラムデザイン */
+#sort-entries.column-2 .sort-box-container.first {
+    float: left;
+    width: 48%;
+}
+#sort-entries.column-2 .sort-box-container.second {
+    float: right;
+    width: 48%;
+}
+#sort-entries.column-2 #sort-entries-inner:after {
+    content: ".";
+    display: block;
+    visibility: hidden;
+    height: 0.1px;
+    font-size: 0.1em;
+    line-height: 0;
+    clear: both;
+}
+#sort-entries.column-2 #sort-entries-inner {
+    zoom: 1;
+}
+
+
+/* list style */
+#sort-box li {
+    list-style-type: decimal-leading-zero;
+    list-style-position: outside;
+}
+* html #sort-box li {
+    list-style-type: decimal;
+}
+#entry-box li {
+    list-style-type: disc;
+    list-style-position: outside;
+}
+
+/* Form style */
+#sort-entries input,
+#sort-entries textarea {
+    width: 450px;
+}
+#sort-entries fieldset {
+    position: relative;
+}
+
+/* Sort box style */
+#sort-box,
+#entry-box {
+    width: 420px;
+    height: 700px;
+    padding: 10px 10px 10px 40px;
+    border: 1px solid #C8C2BE;
+    overflow: scroll;
+    background-color: #ffffff;
+}
+#entry-box {
+    width: 435px;
+    padding-left: 25px;
+}
+
+#entry-box-field {
+    position: absolute;
+    top: 0;
+    left: 485px;
+}
+
+.height100 {
+    height: 150px;
+}
+
+/*
+#sort-entries #sort-entries-inner .sort-box li img {
+    vertical-align: middle;
+}
+#sort-entries #sort-entries-inner .sort-box.entry-list {
+    height: 300px;
+    overflow-y: scroll;
+}
+#sort-entries #sort-entries-inner #title {
+    font-size: 200%;
+}
+*/
+
+/*
+#sort-entries .full-width {
+    width: 100%;
+}
+*/

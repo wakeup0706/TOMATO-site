@@ -1,0 +1,54 @@
+<MTSetVars>
+	pagetitle=会社概要
+	pagecode=company
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section">
+			<h3 class="headding">基本情報</h3>
+			<div class="tablebox">
+				<table class="table">
+					<tr>
+						<th>会社名</th>
+						<td>会社名</td>
+					</tr>
+					<tr>
+						<th>代表者名</th>
+						<td>代表者名</td>
+					</tr>
+					<tr>
+						<th>所在地</th>
+						<td>
+							〒<$MTVar name="zipcode"$><br>
+							<$MTVar name="address"$><$MTVar name="address02"$><$MTVar name="address03"$>
+						</td>
+					</tr>
+					<tr>
+						<th>電話番号</th>
+						<td><$MTVar name="tel"$></td>
+					</tr>
+					<tr>
+						<th>営業時間</th>
+						<td><$MTVar name="bhours"$></td>
+					</tr>
+					<tr>
+						<th>定休日</th>
+						<td><$MTVar name="holiday"$></td>
+					</tr>
+					<tr>
+						<th>事業内容</th>
+						<td>サンプルテキストサンプルテキスト</td>
+					</tr>
+					<tr>
+						<th>保有資格</th>
+						<td>サンプルテキストサンプルテキスト</td>
+					</tr>
+				</table>
+			</div>
+		</section>
+		<section class="section">
+			<h3 class="headding">アクセスマップ</h3>
+			<div class="map"></div>
+		</section>
+<$MTInclude module="footer" parent="1"$>

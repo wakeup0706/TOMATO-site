@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=1200, maximum-scale=1.0">
+	<meta name="format-detection" content="telephone=no">
+	<title><$MTVar name="title"$></title>
+	<MTIf name="description" ne=""><meta name="description" content="<$MTVar name="description"$>"></MTIf>
+	<link href="/css/style.css" rel="stylesheet" type="text/css">
+	<link href="/css/<$MTVar name="cssname"$>.css" rel="stylesheet" type="text/css">
+	<$MTVar name="addcss"$>
+</head>
+<body>
+<MTIf name="seo"><h1 class="seotext"><$MTVar name="seo"$></h1></MTIf>
+<div id="wrap">
+	<header id="header">
+		<div class="box">
+			<div class="logo">
+				<p class="text">
+					<$MTVar name="headertext"$>
+				</p>
+				<p class="wink">
+					<a href="<$MTVar name="siteurl"$>"><img src="/image/logo.jpg" alt="会社名"></a>
+				</p>
+			</div>
+			<div class="info">
+				<p class="tel">tel.<span class="tellink"><$MTVar name="tel"$></span></p>
+				<p class="note">※営業電話はご遠慮ください</p>
+				<p class="time">【営業時間】<$MTVar name="bhours"$></p>
+				<p class="holiday">【定休日】<$MTVar name="holiday"$></p>
+			</div>
+		</div>
+	</header>
+	<nav class="gnav">
+		<ul class="nav">
+			<li><a href="<$MTVar name="siteurl"$>"><img src="/image/nav_index_<$MTSetVar name="par" value="index"$><$MTVar name="onoff"$>.jpg" alt="ホーム"></a></li>
+			<li><a href="/company.php"><img src="/image/nav_company_<$MTSetVar name="par" value="company"$><$MTVar name="onoff"$>.jpg" alt="会社概要"></a></li>
+			<li><a href="/contact.php"><img src="/image/nav_contact_<$MTSetVar name="par" value="contact"$><$MTVar name="onoff"$>.jpg" alt="お問い合わせ"></a></li>
+		</ul>
+	</nav>
+	<div class="mainimg">
+		<h2><$MTVar name="mainimage"$></h2>
+	</div>
+	<div class="main">
+<MTRemoveBlank>
+<MTUnless name="PageCode" eq="index">
+		<ol class="bread">
+			<li><a href="<$MTVar name="siteurl"$>"><$MTVar name="bread"$></a></li>
+			<li><MTIf name="panz"><$MTVar name="panz"$><MTElse><$MTVar name="pagetitle"$></MTIf></li>
+			<MTIf name="panz02"><li><$MTVar name="panz02"$></li></MTIf>
+			<MTIf name="panz03"><li><$MTVar name="panz03"$></li></MTIf>
+		</ol>
+</MTUnless>
+</MTRemoveBlank>

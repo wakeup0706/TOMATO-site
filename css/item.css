@@ -1,0 +1,64 @@
+@charset 'UTF-8';
+
+.item-menu{
+	margin-bottom: 20px;
+}
+.item-menu .box{
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	flex-wrap: wrap;
+}
+.item-menu .box li{
+	margin: 0 15px 30px;
+}
+.item-menu .box li a{
+	display: block;
+	width: 350px;
+	color: #d03a24;
+	font-size: 1.8rem;
+	text-align: center;
+	text-decoration: none;
+	font-weight: normal;
+	line-height: 64px;
+	background: #fff;
+	border: 2px solid #d03a24;
+}
+.item-menu .box li a:hover,
+.item-menu .box li.current a {
+	background: #d03a24;
+	color: #fff;
+}
+
+.item-list .box{
+	max-width: 1120px;
+	margin: 0 auto;
+}
+.item-list .box .info{
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	flex-wrap: wrap;
+}
+.item-list .box .info .article{
+	width: 250px;
+	margin: 0 40px 40px 0;
+	line-height: 1.875;
+	font-size: 1.6rem;
+}
+.item-list .box .info .article:nth-child(4n) {
+	margin-right: 0;
+}
+.item-list .box .info .title {
+	margin-top: 22px;
+	margin-bottom: 7px;
+	line-height: 1.8;
+}
+.item-list .box .info .title a {
+	color: #d03a24;
+	font-weight: normal;
+	text-decoration: none;
+}
+.item-list .box .info .title a:hover {
+	text-decoration: underline;
+}

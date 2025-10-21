@@ -1,0 +1,196 @@
+<mtapp:setting
+   id="image_upload_utility_enable_resize"
+   label="<__trans phrase="Resizing image" />"
+   hint="<__trans phrase="Hint" />">
+  <ul>
+  <li>
+    <input type="radio" name="image_upload_utility_enable_resize" id="image_upload_utility_enable_resize_0" value="0"<mt:if name="image_upload_utility_enable_resize" eq="0"> checked="checked"</mt:if> />
+    <label for="image_upload_utility_enable_resize_0">
+        <__trans phrase="Do not resize images when uploaded." /> 
+    </label>
+  </li>
+  <li>
+    <input type="radio" name="image_upload_utility_enable_resize" id="image_upload_utility_enable_resize_1" value="1"<mt:if name="image_upload_utility_enable_resize" eq="1"> checked="checked"</mt:if> />
+    <label for="image_upload_utility_enable_resize_1">
+    <__trans phrase="Max size of long side" />: <input type="text" name="image_upload_utility_max_size" id="image_upload_utility_max_size" class="text num smaller-text" value="<mt:var name="image_upload_utility_max_size" escape="html">" /> <__trans phrase="Resize the image when the long side exceeds the specified size." />
+    </label>
+  </li>
+  <li>
+    <input type="radio" name="image_upload_utility_enable_resize" id="image_upload_utility_enable_resize_2" value="2"<mt:if name="image_upload_utility_enable_resize" eq="2"> checked="checked"</mt:if> />
+    <label for="image_upload_utility_enable_resize_2">
+    <__trans phrase="Max size of width" />: <input type="text" name="image_upload_utility_max_width" id="image_upload_utility_max_width" class="text num smaller-text" value="<mt:var name="image_upload_utility_max_width" escape="html">" /> <__trans phrase="Resize the image when the width exceeds the specified size." />
+    </label>
+  </li>
+  </ul>
+</mtapp:setting>
+
+<mtapp:setting
+   id="image_upload_utility_enable_rename"
+   label="<__trans phrase="Converting file name" />"
+   hint="<__trans phrase="Hint" />">
+  <ul>
+    <li>
+      <input type="radio" name="image_upload_utility_enable_rename" id="image_upload_utility_enable_rename_0" value="0"<mt:unless name="image_upload_utility_enable_rename"> checked="checked"</mt:unless> />
+      <label for="image_upload_utility_enable_rename_0"><__trans phrase="Do not convert" /></label>
+    </li>
+    <li>
+      <input type="radio" name="image_upload_utility_enable_rename" id="image_upload_utility_enable_rename_1" value="1"<mt:if name="image_upload_utility_enable_rename" eq="1"> checked="checked"</mt:if> />
+      <label for="image_upload_utility_enable_rename_1"><__trans phrase="Convert multibyte file name using the format as below" /></label>
+    </li>
+    <li>
+      <input type="radio" name="image_upload_utility_enable_rename" id="image_upload_utility_enable_rename_2" value="2"<mt:if name="image_upload_utility_enable_rename" eq="2"> checked="checked"</mt:if> />
+      <label for="image_upload_utility_enable_rename_2"><__trans phrase="Force convert file name using the format as below" /></label>
+    </li>
+  </ul>
+  <p>
+    <__trans phrase="Rename format" />: <input type="text" name="image_upload_utility_rename_format" id="image_upload_utility_rename_format" class="text" value="<mt:var name="image_upload_utility_rename_format" escape="html">" />
+    <div class="hint">
+        <__trans phrase='When you use a random alphanumeric string in the format, specify it as &lt;mt:var name="random_number" /&gt;' /><br />
+        <__trans phrase="Cannot use &lt;mt:assetID&gt; tag." />
+    </div>
+  </p>
+</mtapp:setting>
+
+<mtapp:setting
+   id="image_upload_utility_ext_lowercase"
+   label="<__trans phrase="Convert extension" />"
+   hint="<__trans phrase="Hint" />">
+  <input type="checkbox" name="image_upload_utility_ext_lowercase" id="image_upload_utility_ext_lowercase" value="1"<mt:if name="image_upload_utility_ext_lowercase"> checked="checked"</mt:if> />
+  <label for="image_upload_utility_ext_lowercase"><__trans phrase="Convert extension to lowercase" /></label>
+</mtapp:setting>
+
+<mtapp:setting
+   id="image_upload_utility_strip_exif"
+   label="<__trans phrase="Exif info" />"
+   hint="<__trans phrase="Hint" />">
+  <input type="checkbox" name="image_upload_utility_strip_exif" id="image_upload_utility_strip_exif" value="1"<mt:if name="image_upload_utility_strip_exif"> checked="checked"</mt:if> />
+  <label for="image_upload_utility_strip_exif"><__trans phrase="Strip" /></label>
+  <div class="hint"><__trans phrase="ImageMagick is required as the image driver in order to strip Exif info." /></div>
+</mtapp:setting>
+
+<mtapp:setting
+   id="image_upload_utility_jpeg_quality"
+   label="<__trans phrase="JPEG Quality" />"
+   hint="<__trans phrase="Hint" />">
+  <ul>
+    <li>
+    <input type="text" name="image_upload_utility_jpeg_quality" id="image_upload_utility_jpeg_quality" class="text num smaller-text" value="<mt:var name="image_upload_utility_jpeg_quality" escape="html">" />  % 
+    </li>
+  </ul>
+  <div class="hint">
+    <__trans phrase="Only empty string or Integer(0-100) are acceptable values." /><br />
+    <__trans phrase="ImageMagick is required as the image driver in order to change the JPEG quality value." />
+  </div>
+</mtapp:setting>
+
+<mt:if name="image_upload_utility_has_extra">
+<mtapp:setting
+   id="image_upload_utility_watermark_asset_id"
+   label="<__trans phrase="Watermark" />"
+   hint="<__trans phrase="Hint" />"> 
+  <div id="image_upload_utility_watermark_image">
+    <mt:if name="image_upload_utility_watermark_asset_id">
+      <mt:asset id="$image_upload_utility_watermark_asset_id">
+          <img src="<mt:assetThumbnailURL width="128" />" />
+      </mt:asset>
+    </mt:if>
+  </div>
+  <div id="image_upload_utility_watermark_image_control">
+    <input type="hidden" name="image_upload_utility_watermark_asset_id" id="image_upload_utility_watermark_asset_id" value="<mt:var name="image_upload_utility_watermark_asset_id" />" />
+    <a href="<mtapp:link mode="dialog_list_asset" type="asset" blog_id="$blog_id" dialog_view="1" filter="class" filter_val="image" edit_field="watermark_asset" asset_select="1" next_mode="watermark_insert" />" class="mt-open-dialog"><__trans phrase="Select image" /></a>
+    <a href="javascript:void(0);" id="image_upload_utility_watermark_delete"><__trans phrase="Delete image" /></a>
+  </div>
+  <div class="hint">
+    <__trans phrase="ImageMagick is required as the image driver in order to insert watermark." />
+  </div>
+<script type="text/javascript">
+/* <![CDATA[ */
+jQuery('#image_upload_utility_watermark_delete').click(function(event) {
+    jQuery('#image_upload_utility_watermark_asset_id').val(0);
+    jQuery('#image_upload_utility_watermark_image').html('');
+    jQuery('#image_upload_utility_watermark_position-field').hide();
+    jQuery('#image_upload_utility_watermark_opacity-field').hide();
+    jQuery('#image_upload_utility_watermark_always_use-field').hide();
+});
+/* ]]> */
+</script>
+</mtapp:setting>
+
+<mtapp:setting
+    id="image_upload_utility_watermark_position"
+    label="<__trans phrase="Watermark position" />">
+    <select id="image_upload_utility_watermark_position" name="image_upload_utility_watermark_position">
+      <option value="NorthWest"<mt:if name="image_upload_utility_watermark_position" eq="NorthEast"> selected="selected"</mt:if>><__trans phrase="NorthWest" /></option>
+      <option value="North"><mt:if name="image_upload_utility_watermark_position" eq="North"> selected="selected"</mt:if><__trans phrase="North" /></option>
+      <option value="NorthEast"<mt:if name="image_upload_utility_watermark_position" eq="NorthWest"> selected="selected"</mt:if>><__trans phrase="NorthEast" /></option>
+      <option value="West"<mt:if name="image_upload_utility_watermark_position" eq="West"> selected="selected"</mt:if>><__trans phrase="West" /></option>
+      <option value="Center"<mt:if name="image_upload_utility_watermark_position" eq="Center"> selected="selected"</mt:if>><__trans phrase="Center" /></option>
+      <option value="East"<mt:if name="image_upload_utility_watermark_position" eq="East"> selected="selected"</mt:if>><__trans phrase="East" /></option>
+      <option value="SouthWest"<mt:if name="image_upload_utility_watermark_position" eq="SouthWest"> selected="selected"</mt:if>><__trans phrase="SouthWest" /></option>
+      <option value="South"<mt:if name="image_upload_utility_watermark_position" eq="South"> selected="selected"</mt:if>><__trans phrase="South" /></option>
+      <option value="SouthEast"<mt:if name="image_upload_utility_watermark_position" eq="SouthEast"> selected="selected"</mt:if>><__trans phrase="SouthEast" /></option>
+    </select>
+<script type="text/javascript">
+/* <![CDATA[ */
+jQuery(function() {
+    if(jQuery('#image_upload_utility_watermark_asset_id').val() == "0") {
+        jQuery('#image_upload_utility_watermark_position-field').hide();
+    }
+});
+/* ]]> */
+</script>
+</mtapp:setting>
+
+<mtapp:setting
+    id="image_upload_utility_watermark_opacity"
+    label="<__trans phrase="Watermark opacity" />">
+    <ul>
+        <li>
+            <input type="text" name="image_upload_utility_watermark_opacity" id="image_upload_utility_watermark_opacity" class="text num smaller-text" value="<mt:var name="image_upload_utility_watermark_opacity" escape="html">" />  %
+        </li>
+    </ul>
+  <div class="hint">
+    <__trans phrase="Only empty string or Integer(0-100) are acceptable values." /><br />
+  </div>
+<script type="text/javascript">
+/* <![CDATA[ */
+jQuery(function() {
+    if(jQuery('#image_upload_utility_watermark_asset_id').val() == "0") {
+        jQuery('#image_upload_utility_watermark_opacity-field').hide();
+    }
+});
+/* ]]> */
+</script>
+</mtapp:setting>
+
+<mtapp:setting
+    id="image_upload_utility_watermark_always_use"
+    label="<__trans phrase="Watermark insertion" />">
+    <ul>
+        <li>
+            <input type="radio" name="image_upload_utility_watermark_always_use" id="image_upload_utility_watermark_always_use_1" value="1"<mt:if name="image_upload_utility_watermark_always_use" eq="1"> checked="checked"</mt:if> />
+            <label for="image_upload_utility_watermark_always_use_1">
+                <__trans phrase="Always insert watermark." /> 
+            </label>
+        </li>
+        <li>
+            <input type="radio" name="image_upload_utility_watermark_always_use" id="image_upload_utility_watermark_always_use_0" value="0"<mt:if name="image_upload_utility_watermark_always_use" ne="1"> checked="checked"</mt:if> />
+            <label for="image_upload_utility_watermark_always_use_0">
+                <__trans phrase="Select watermark insertion when uploading file." /> 
+            </label>
+        </li>
+    </ul>
+<script type="text/javascript">
+/* <![CDATA[ */
+jQuery(function() {
+    if(jQuery('#image_upload_utility_watermark_asset_id').val() == "0") {
+        jQuery('#image_upload_utility_watermark_always_use-field').hide();
+    }
+});
+/* ]]> */
+</script>
+</mtapp:setting>
+
+</mt:if>
+
+ 

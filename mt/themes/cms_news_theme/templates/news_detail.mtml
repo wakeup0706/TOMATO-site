@@ -1,0 +1,23 @@
+<MTSetVars>
+	pagetitle=新着情報詳細
+	pagecode=news
+	imgtitle=新着情報
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section news">
+<MTRemoveBlank>
+			<h3 class="headding"><$MTEntryTitle encode_html="1"$></h3>
+			<div class="box">
+				<p class="date"><time datetime="<$MTEntryDate format="%Y-%m-%d"$>"><$MTEntryDate format="%Y/%m/%d"$></time></p>
+				<div class="text richtext">
+					<$MTEntryBody$>
+				</div>
+			</div>
+			<p class="button">
+				<a href="javascript:history.back();"><img src="/image/btn_back_off.jpg" alt="一覧へ戻る"></a>
+			</p>
+</MTRemoveBlank>
+		</section>
+<$MTInclude module="footer" parent="1"$>

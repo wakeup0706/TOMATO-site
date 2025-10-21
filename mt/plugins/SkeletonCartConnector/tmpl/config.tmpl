@@ -1,0 +1,93 @@
+<style type="text/css">
+input.input-long{width:250px;}
+input.input-medium{width:180px;}
+input.input-short{width:50px;}
+input.input-small{width:24px;}
+</style>
+
+<mtapp:setting
+	id="skeletoncart_enabled"
+	label="<__trans phrase="Enabled in this blog">"
+>
+<input type="checkbox" id="skeletoncart_enabled" name="enabled" value="1" <mt:If name="enabled">checked="checked"</mt:If> />
+<span class="hint"><__trans phrase="Use Skeleton Cart Plugin in this blog"></span>
+</mtapp:setting>
+
+<mtapp:setting
+	id="skeletoncart_stock_enabled"
+	label="<__trans phrase="Stock managed in this blog">"
+>
+<input type="checkbox" id="skeletoncart_stock_enabled" name="stock_enabled" value="1" <mt:If name="stock_enabled">checked="checked"</mt:If> />
+<span class="hint"><__trans phrase="Skeleton Cart managed stock in this blog"></span>
+</mtapp:setting>
+
+<mtapp:setting
+    id="skeletoncart_use_dynamic_block"
+    label="<__trans phrase="Use Dynamic Block">"
+>
+<input type="checkbox" id="skeletoncart_use_dynamic_block" name="use_dynamic_block" value="1" <mt:if name="use_dynamic_block">checked="checked"</mt:if> />
+<span class="hint"><__trans phrase="Use dynamic block in template"></span>
+</mtapp:setting>
+
+<mtapp:setting
+	id="install_dir"
+	label="<__trans phrase="Install Directory">"
+>
+<input type="text" name="install_dir" id="install_dir" class="full-width" value="<mt:var name="install_dir" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+<p class="hint"><__trans phrase="Install Directory of SKELETON CART. (ex: http://www.example.com/cart/ )"></p>
+</mtapp:setting>
+
+<mtapp:setting
+	id="use_entry_id"
+	label="<__trans phrase="ItemID">"
+>
+<input type="checkbox" id="use_entry_id" name="use_entry_id" value="1" <mt:If name="use_entry_id">checked="checked"</mt:If> />
+<span class="hint"><__trans phrase="Use EntryID for ItemID"></span>
+</mtapp:setting>
+
+<mtapp:setting
+	id="item_option_label"
+	label="<__trans phrase="Item Option">"
+>
+<p class="hint"><__trans phrase='Please check "checkbox" of the item to use.'><br />
+<__trans phrase='Please input the Item Option Number, same setting with "init.php".'></p>
+<input type="checkbox" id="use_item_option_field_1" name="use_item_option_field_1" value="1" <mt:If name="use_item_option_field_1">checked="checked"</mt:If> />
+ <__trans phrase="Item Option Label"> 1 : <input type="text" class="input-medium" name="item_option_label_1" id="item_option_label_1" value="<mt:var name="item_option_label_1" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+ <__trans phrase="Item Option Number"> : <input type="text" class="input-small" name="item_option_number_1" id="item_option_number_1" value="<mt:var name="item_option_number_1" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+
+<input type="checkbox" id="use_item_option_field_2" name="use_item_option_field_2" value="1" <mt:If name="use_item_option_field_2">checked="checked"</mt:If> />
+ <__trans phrase="Item Option Label"> 2 : <input type="text" class="input-medium" name="item_option_label_2" id="item_option_label_2" value="<mt:var name="item_option_label_2" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+ <__trans phrase="Item Option Number"> : <input type="text" class="input-small" name="item_option_number_2" id="item_option_number_2" value="<mt:var name="item_option_number_2" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+
+<input type="checkbox" id="use_item_option_field_3" name="use_item_option_field_3" value="1" <mt:If name="use_item_option_field_3">checked="checked"</mt:If> />
+ <__trans phrase="Item Option Label"> 3 : <input type="text" class="input-medium" name="item_option_label_3" id="item_option_label_3" value="<mt:var name="item_option_label_3" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+ <__trans phrase="Item Option Number"> : <input type="text" class="input-small" name="item_option_number_3" id="item_option_number_3" value="<mt:var name="item_option_number_3" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+
+<input type="checkbox" id="use_item_option_field_4" name="use_item_option_field_4" value="1" <mt:If name="use_item_option_field_4">checked="checked"</mt:If> />
+ <__trans phrase="Item Option Label"> 4 : <input type="text" class="input-medium" name="item_option_label_4" id="item_option_label_4" value="<mt:var name="item_option_label_4" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+ <__trans phrase="Item Option Number"> : <input type="text" class="input-small" name="item_option_number_4" id="item_option_number_4" value="<mt:var name="item_option_number_4" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+
+<input type="checkbox" id="use_item_option_field_5" name="use_item_option_field_5" value="1" <mt:If name="use_item_option_field_5">checked="checked"</mt:If> />
+ <__trans phrase="Item Option Label"> 5 : <input type="text" class="input-medium" name="item_option_label_5" id="item_option_label_5" value="<mt:var name="item_option_label_5" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+ <__trans phrase="Item Option Number"> : <input type="text" class="input-small" name="item_option_number_5" id="item_option_number_5" value="<mt:var name="item_option_number_5" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+</mtapp:setting>
+
+<mtapp:setting
+	id="item_group_label"
+	label="<__trans phrase="Label for Item Group">"
+>
+<p class="hint"><__trans phrase='Please input the label of the Item Group.'></p>
+<__trans phrase="GroupID"> 1 : <input type="text" class="input-medium" name="group_label_1" id="group_label_1" value="<mt:var name="group_label_1" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+<__trans phrase="GroupID"> 2 : <input type="text" class="input-medium" name="group_label_2" id="group_label_2" value="<mt:var name="group_label_2" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+<__trans phrase="GroupID"> 3 : <input type="text" class="input-medium" name="group_label_3" id="group_label_3" value="<mt:var name="group_label_3" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+<__trans phrase="GroupID"> 4 : <input type="text" class="input-medium" name="group_label_4" id="group_label_4" value="<mt:var name="group_label_4" escape="html" \>" mt:watch-change="1" autocomplete="off" /><br />
+<__trans phrase="GroupID"> 5 : <input type="text" class="input-medium" name="group_label_5" id="group_label_5" value="<mt:var name="group_label_5" escape="html" \>" mt:watch-change="1" autocomplete="off" />
+</mtapp:setting>
+
+<mtapp:setting
+	id="use_item_wight"
+	label="<__trans phrase="ItemWeight">"
+>
+<input type="checkbox" id="use_item_weight" name="use_item_weight" value="1" <mt:If name="use_item_weight">checked="checked"</mt:If> />
+<span class="hint"><__trans phrase="Use Item Weight Option"></span>
+</mtapp:setting>

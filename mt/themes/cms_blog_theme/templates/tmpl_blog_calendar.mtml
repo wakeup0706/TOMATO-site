@@ -1,0 +1,50 @@
+					<p class="title"><img src="/image/blog_calendar.jpg" alt="カレンダー"></p>
+					<table>
+<MTIf name="pagetitle" eq="月別ブログ一覧">
+						<caption><$MTArchiveDate format="%Y年%m月"$></caption>
+<MTElse>
+						<caption><$MTDate format="%Y年%m月"$></caption>
+</MTIf>
+						<tr>
+							<th>日</th>
+							<th>月</th>
+							<th>火</th>
+							<th>水</th>
+							<th>木</th>
+							<th>金</th>
+							<th>土</th>
+						</tr>
+<MTIf name="pagetitle" eq="月別ブログ一覧">
+<MTCalendar month="this">
+<MTCalendarWeekHeader>
+						<tr>
+</MTCalendarWeekHeader>
+							<td>
+<MTCalendarIfEntries>
+<MTEntries lastn="1"><a href="<$MTArchivelink archive_type="Daily"$>"><$MTCalendarDay$></a></MTEntries>
+</MTCalendarIfEntries>
+<MTCalendarIfNoEntries><$MTCalendarDay$></MTCalendarIfNoEntries>
+<MTCalendarIfBlank>&nbsp;</MTCalendarIfBlank>
+							</td>
+<MTCalendarWeekFooter>
+						</tr>
+</MTCalendarWeekFooter>
+</MTCalendar>
+<MTElse>
+<MTCalendar>
+<MTCalendarWeekHeader>
+						<tr>
+</MTCalendarWeekHeader>
+							<td>
+<MTCalendarIfEntries>
+<MTEntries lastn="1"><a href="<$MTArchivelink archive_type="Daily"$>"><$MTCalendarDay$></a></MTEntries>
+</MTCalendarIfEntries>
+<MTCalendarIfNoEntries><$MTCalendarDay$></MTCalendarIfNoEntries>
+<MTCalendarIfBlank>&nbsp;</MTCalendarIfBlank>
+							</td>
+<MTCalendarWeekFooter>
+						</tr>
+</MTCalendarWeekFooter>
+</MTCalendar>
+</MTIf>
+					</table>

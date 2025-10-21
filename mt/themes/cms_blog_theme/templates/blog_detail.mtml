@@ -1,0 +1,35 @@
+<?php $archive = '<$MTArchiveTitle encode_php="q"$>'; ?>
+<MTSetVars>
+	pagetitle=ブログ詳細
+	pagecode=blog
+	imgtitle=ブログ
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section blog">
+			<h3 class="headding">ブログ</h3>
+			<div class="wrap">
+				<div class="left">
+<MTRemoveBlank>
+					<section class="article detail">
+						<h4 class="title"><$MTEntryTitle encode_html="1"$></h4>
+						<p class="date"><$MTEntryDate format="%Y年%m月%d日"$></p>
+						<div class="text richtext">
+							<$MTEntryBody$>
+						</div>
+						<p class="button">
+							<a href="javascript:history.back();"><img src="/image/btn_back_off.jpg" alt="一覧へ戻る"></a>
+						</p>
+					</section>
+</MTRemoveBlank>
+				</div>
+				<div class="right">
+<MTRemoveBlank>
+					<$MTInclude module="blog_calendar"$>
+					<$MTInclude module="blog_archive"$>
+</MTRemoveBlank>
+				</div>
+			</div>
+		</section>
+<$MTInclude module="footer" parent="1"$>

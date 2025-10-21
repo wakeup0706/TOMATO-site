@@ -1,0 +1,87 @@
+@import url(/css/reset.css);
+@import url(/css/base.css);
+
+body{
+	line-height:1.6;
+	font-size:12px;
+	color: #4C4C4C;
+	background-color: #FFFFFF;
+	width:97%;
+	margin:5px;
+}
+
+body p{
+	margin:0px;
+	padding:0;
+	font-size:1.0em;
+}
+body ul{
+}
+body ul li{
+	list-style-type:disc;
+	background:url(http://www.kuroki-nouen.com/image/li_icon.gif) left 3px no-repeat;
+	padding-left:18px;
+}
+
+body ol{
+}
+body ol li{
+	list-style-type:decimal;
+	margin-left:18px;
+	/margin-left:23px;
+	padding-left:-3px;
+}
+body blockquote{
+	padding-left:15px;
+	border-left:2px solid #E1E1E1;
+}
+
+body table {
+	width:100%;
+	text-align:left;
+}
+body table caption {
+	text-align:left;
+}
+body table th, body table td {
+	vertical-align:top;
+}
+body table td{
+	border:1px solid #E1E1E1;
+	padding:6px 10px 6px 10px;
+	line-height:1.6;
+}
+body table th {
+	border:1px solid #E1E1E1;
+	background:#E1E1E1;
+	font-weight:normal;
+	padding:6px 10px 6px 10px;
+	line-height:1.6;
+}
+
+/*  管理画面用　*/
+
+/*
+[
+['Source','Preview','ShowBlocks'],
+['PasteText','RemoveFormat'],
+['BulletedList','NumberedList','-','Outdent','Indent','Blockquote'],
+['JustifyLeft','JustifyCenter','JustifyRight','JustifyBlock'],
+['Link','Unlink','Anchor'],
+['Table'],
+'/',
+['mt_insert_image', 'mt_insert_file','Image'],
+['Format','Font','FontSize'],
+['Bold','Underline','Strike'],
+['TextColor','BGColor'],
+['Subscript','Superscript']
+]
+
+div;h2;h3;h4
+
+CKEDITOR.config.width  = '650px';
+CKEDITOR.config.height = '500px';
+
+config.pasteFromWordRemoveStyle = true;
+
+*/

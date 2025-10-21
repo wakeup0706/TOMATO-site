@@ -1,0 +1,40 @@
+jQuery.noConflict();
+
+function createDoco2Group() {
+<mt:if name="mt_version_id" lt="5.0">
+    openDialog(null, 'select_area', 'from=<mt:var name="object_type">' );
+<mt:else>
+    jQuery.fn.mtDialog.open('<mt:var name="script_url">?__mode=select_area&amp;from=<mt:var name="object_type">');
+    return false;
+</mt:if>
+}
+
+function deleteDoco2Group(id) {
+    if (!confirm('<__trans_section component="sort_entries"><__trans phrase="Realy delete ?" escape="js"></__trans_section>')) {
+        return;
+    }
+    var target = jQuery('#'+id);
+    if (target.hasClass("doco2-added") ) {
+        target.remove();
+    }
+    else {
+        target.find(".doco2-delflg").val(1);
+        target.addClass("doco2-deleted").hide();
+    }
+    jQuery('#doco2-group-container > div')
+        .filter(function(i){
+            if ( jQuery(this).hasClass("doco2-deleted") ) {
+                return false;
+            }
+            return true;
+        })
+        .each(function(idx){
+            jQuery(this).find('span.doco2-label-num').text( idx+1 );
+        });
+}
+
+function editDoco2Group(id) {
+    jQuery('#'+id).addClass("doco2-editting");
+    createDoco2Group();
+}
+

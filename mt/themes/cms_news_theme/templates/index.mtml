@@ -1,0 +1,28 @@
+<MTSetVars>
+	pagetitle=トップページ
+	pagecode=index
+	imgtitle=メイン画像
+</MTSetVars>
+<$MTInclude module="config" parent="1"$>
+<$MTInclude module="seo" parent="1"$>
+<$MTInclude module="header" parent="1"$>
+		<section class="section">
+			<h3 class="headding">新着情報</h3>
+<MTRemoveBlank>
+<MTEntries lastn="3">
+<MTEntriesHeader>
+			<div class="news-box">
+</MTEntriesHeader>
+<$MTInclude module="news_common"$>
+<MTEntriesFooter>
+			</div>
+</MTEntriesFooter>
+</MTEntries>
+<MTIf tag="EntriesCount" gt="3">
+			<p class="button"><a href="/news/"><img src="/image/btn_more_off.jpg" alt="新着情報一覧へ"></a></p>
+<MTElseIf tag="EntriesCount" eq="0">
+			<p class="nopost">只今準備中です。</p>
+</MTIf>
+</MTRemoveBlank>
+		</section>
+<$MTInclude module="footer" parent="1"$>
